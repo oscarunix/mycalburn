@@ -1,0 +1,1623 @@
+{
+  "eval_set_id": "eval_set_1",
+  "name": "eval_set_1",
+  "eval_cases": [
+    {
+      "eval_id": "Mostrami_il_menu_della_dieta_di_oggi",
+      "conversation": [
+        {
+          "invocation_id": "e-1df861e7-13a7-4357-9b12-f65fc87e4f9d",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Mostrami il menu della dieta di oggi."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Ecco il menu previsto per oggi, **giovedì 10 dicembre 2026**:\n\n### 🎯 Obiettivi della giornata\n* **Attività prevista:** Allenamento sui Rulli (43' @ 160–170 W, ~445 kcal)\n* **Target:** ~1.980 kcal | 165 g proteine\n\n---\n\n### 🍽️ Pasti di oggi\n* **Colazione:** Yogurt greco 0% senza lattosio (200 g), granola (40 g), frutti di bosco\n* **Spuntino (pre-allenamento):** 1 banana\n* **Pranzo:** Polpette di pesce alla calabra, pezzetto di pane, broccolo al vapore *(1 birra)*\n* **Cena:** Fesa di tacchino ai ferri (190 g), farro (85 g), verze stufate in padella",
+                "thought_signature": "AY89a1_SHhRU6wbw7hN6J9FRPMmcZLPL1OUoz3G5uBpszjCe8YQHNU8lHuSWVMejVZcgj-ScHxv8aplc0fsHxsog2MihLfAoBAaeOEG7WjW43dLEwfPOWYt-9IHrc8qJY9uLMxk5pLvWrY0kn435q_vdZx_snmqntkhJ8tMDczfKlf2ttKZKncy3mh41Ul3ns9zneECq37Kn0_U9AntNCATh_D-NT9nVmTHPV9E_XEH3yyBEVH55-fHEgsWLINRNrVeyLZB95ZgjFBXPNQtxwf9zBro-n6-4T5T-IJEYf-f_R0Nlao0FvVdcP9N-nCMM975UAe4_pTnUgK9dFchMzZB292MtJS9qX5cu3A3fL1170FIaFO7Nf4JZ4ZAdchSbXFosKK6C23B878_NxJZozjnFelBcU7VvAf5TzGtr8dSqRSibpsdSnlGZc8z34nSRJvoxK3fJeht65cDKTxAFEOFbIB5PyZcqzaX12-6kiTfZbte4LrHfZQNoWZezEw4-oshhN8YU_XfA29iRkwP9WG9MSXNsx8vO0L6cgz_RFgYaO1PYW7c7bIdTNgfd_wCh3DnIuA9GHxXIZbmQbhvbFCoTdjl3r00ZdjveAE-SQh8RXKGCW4Ia3xrivNuLiOvRjRlN3zczZYQFsJ6iB8zz2viwObE6XZRhD32DMDfHOGHRNV8D5tfyxkLMKzWlFZkP0C9WoFqXMf5PZxPrYtzI0c-hb6x_K8FX9ziEsu3h7MW1x_ZZwJRkJeN9mMXjprkiy6T5bv3rW_NoVZMvJ1xeYCoK1zkgroRAGEc7-7iwIkdJeWCUWPn5xAY58VLDzx40mhZOHg5OJgiaN47OLl4XyDuRvqcw0PZX8V5ae5QYabZGO4hOtGhFjO-18_s0top2-cNH2_oTWzEXJ56TqjMyZL_Ilw96cjtY5s-s5JM5MA0="
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "mycalburn_orchestrator",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_1742920444122222036",
+                        "args": {
+                          "agent_name": "tracker_agent"
+                        },
+                        "name": "transfer_to_agent"
+                      },
+                      "thought_signature": "AY89a1_YV-aDHNUKVpiuHk5JGYyMDTpW6mfHWQnKHrddf7ywvM51Sqwm2XSZvVWt3KqQpqfBuvLrK7fu3yc0plG52L5ac2ZO7zDmVQ62u9xRqc8pCnJK31By3EqdK2ufd6LRaqWAePZYoo8_MmQL2YAEGa4GnumgUFAuC1uVsD6razTf8mEwwYAedHQi-ujlbxS2NGOvWO3WzAc5TGJ_U0900CZc20C290dA6Qb7Qo9rT6HccWn_nwGiFC67McWPiTAVIL8nEZEhrev_l2osBFM4qEEWhOAFz1OmT2vwFbP4wkSFvPIFHvblNimGMu0NzGBxnB4jZPEInwJoDpauDpmBv1BQ0n93yJpGFnZhWjHYUunNKWdTLTJfDFdHLZypvlO7MG0YYsKzX_tfA98GDNpR18IAsYC1glyfgR5gffhEWWJO4ATCA0PGMQRbZJ87tJ5sRP7ih-B_NUXtu_Msd-9kGk3f6xAlUzpuxBsDnJNDTktkkpQpVtGDnXt-_a12QhL7ttdUGmCN9vTpnNl8qPqO3P95T2uAeWPVFwcLbKiAzxaXLAVzMzxiuhqoJpo9k-SG_lmaISvDnfrZ16ECMTCDAXMWc_CJ1hsG85F835SRLY8gLbxAR2jvFfqGCgvwiT71610vlbwVSDWN-EaZ0Pk-OPKyj4Q6DsXHVw3njTAIY0z8mS-07LZ_NrcFfBnuuh8ZZS8nNf6DG_hOwS3QQwSD8UQI3_8Ft4YqLpy0revpbaMCA2p1mi2oFBj99AxOGlJ5nyzClgAza09u9s7Q-ac-ls7o"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "candidates_token_count": 22,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 22
+                    }
+                  ],
+                  "prompt_token_count": 561,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 561
+                    }
+                  ],
+                  "thoughts_token_count": 111,
+                  "total_token_count": 694,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              },
+              {
+                "author": "mycalburn_orchestrator",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_1742920444122222036",
+                        "name": "transfer_to_agent",
+                        "response": {
+                          "result": null
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_6513156364439371805",
+                        "args": {},
+                        "name": "leggi_dieta"
+                      },
+                      "thought_signature": "AY89a19kLjVv3VPU7UkhV59qPRQ9y1GTK8mHoBUwT65LNb1Lv3YpUbhRITTtSvcXw4DdYLRFaVqbpr3JOEx4UJDnK6Ln9JtWTkhrZSOpQJFjNSE97SG1bU3e295_kHQzspBtQrQgi1VV1W7xGaA_Wz_O_I0rxRdyleKaUWgMvmFcia_kW7EGgi8UqxLKPWNdh9u2A5xgGMNDOAT88Dfnzsmko2n9X2IqXCsV1NMzA6iWbAqS4g5g8AtpABjJyMTHxgGKkPCgq6YIyww5-OqLBGtQ8IcQqVFsatps-K0GbWO737EWXHhKDp-ZUskUdck7w-t2NcO8S8mueC5-Bx1G4e20xOt7vi7p5YIgVcWgF_c-91-zLJVEsF-8_VNG3gUne5TQ-OHfBv4njmyZDFxq_trABl8KDg=="
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "candidates_token_count": 12,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 12
+                    }
+                  ],
+                  "prompt_token_count": 1579,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 1579
+                    }
+                  ],
+                  "thoughts_token_count": 62,
+                  "total_token_count": 1653,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              },
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_6513156364439371805",
+                        "name": "leggi_dieta",
+                        "response": {
+                          "status": "success",
+                          "file": "dieta.md",
+                          "contenuto": "# Piano Alimentare & Allenamento — Deficit Medio 500 kcal/die\n**Periodo:** 8 Dicembre 2026 – 10 Gennaio 2027 (34 giorni / 5 settimane)  \n**Target calorico medio:** ~2.215 kcal/die | **Target proteico medio:** ~167 g/die | **Sessioni previste:** 14\n\n---\n\n## 1. Riepilogo KPI e Struttura del Piano\n\n| Indicatore | Valore Target | Note |\n| :--- | :--- | :--- |\n| **Deficit Calorico Medio** | `-500 kcal / die` | Perdita stimata ~0,45–0,5 kg/settimana |\n| **Calorie Medie Previste** | `2.215 kcal / die` | ~1.900–1.950 kcal nei giorni di riposo; ~2.250–2.350 kcal nei giorni di allenamento |\n| **Proteine Medie Target** | `167 g / die` | ~1,6–1,8 g/kg di peso corporeo per preservare la massa magra |\n| **Sessioni di Allenamento** | `14 sessioni` | 2–3 volte a settimana (Rulli/Bici, Hiking, Pesi) |\n| **Pasto Libero Settimanale** | `1 a settimana (Venerdì)` | Pizza casalinga a lunga lievitazione o cena libera bilanciata |\n\n---\n\n## 2. Calendario Giornaliero (8 Dicembre 2026 – 10 Gennaio 2027)\n\n### Settimana 1 (8 – 13 Dicembre 2026)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **08/12** | Mar | **Festivo / Lavoro Bosco** (5h legna in salita) *(aggiornato)* | ~2.150 | 145 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), mirtilli | Frutto fresco + 15 g mandorle | Polenta, ossobuco di vitello, piccolo pezzo pecorino sardo, verze crude fini *(2 birre)* | Uova cotte con filo d'olio e sottiletta senza lattosio, pane ai semi di lino tostato, 1/3 finocchio crudo, alghe wakame, 2 tisane arancia e cannella |\n| **09/12** | Mer | **Riposo Attivo** (Stretching e mobilità 15') | 1.950 | 162 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), 1 kiwi | 1 mela + 20 g noci | Pasta integrale (80 g) con pomodoro fresco e basilico, petto di pollo ai ferri (180 g), zucchine grigliate | Filetto di merluzzo al forno (220 g) con pomodorini e olive, patate lesse (200 g), bietole al vapore |\n| **10/12** | Gio | **Allenamento: Rulli** (43' @ 160–170 W, ~445 kcal) *(aggiornato)* | ~1.980 | 165 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), frutti di bosco | Banana (pre-rulli) | Polpette di pesce alla calabra, pezzetto di pane, broccolo al vapore *(1 birra)* | Fesa di tacchino ai ferri (190 g), farro (85 g), verze stufate in padella |\n| **11/12** | Ven | **Riposo + Pasto Libero** | 2.300 | 155 | Yogurt greco 0% senza lattosio (200 g), 2 fette biscottate integrali, marmellata senza zuccheri | 150 g fiocchi di latte senza lattosio + 1 pera | Insalatona con tonno al naturale (160 g), ceci (80 g cotti), pomodori, finocchi, 1 fetta pane integrale | **Pasto Libero:** Pizza fatta in casa a lunga lievitazione con mozzarella senza lattosio, verdure grigliate e crudo sgrassato |\n| **12/12** | Sab | **Allenamento: Hiking / Camminata in salita** (2–3h) | 2.350 | 175 | 3 uova strapazzate (o 2 uova + 100 g albume), 2 fette pane integrale tostato, 1 spremuta d'arancia | Barretta proteica / frutta secca mista (30 g) + 1 mela (durante hiking) | Riso basmati (90 g) con straccetti di pollo (180 g), curcuma e zucchine | Orata al cartoccio (220 g), finocchi al forno, 2 fette pane di segale |\n| **13/12** | Dom | **Riposo** | 1.920 | 160 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), fragole o kiwi | 1 yogurt magro senza lattosio + 15 g mandorle | Tagliatelle integrali (80 g) al ragù magro di vitello (150 g), insalata mista | Bresaola (100 g) con rucola e scaglie di Grana (20 g, naturalmente privo di lattosio), 180 g patate al forno, spinaci |\n\n---\n\n### Settimana 2 (14 – 20 Dicembre 2026)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **14/12** | Lun | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), 10 g cioccolato fondente 85% | 1 arancia + 20 g noci | Farro (80 g) con salmone affumicato (100 g) e zucchine, insalata verde | Petto di pollo alla piastra (200 g), melanzane grigliate, 1 fetta pane integrale (50 g) |\n| **15/12** | Mar | **Allenamento: Pesi Full Body / Core** (50–60') | 2.260 | 178 | Pancakes proteici (150 g albume, 40 g farina d'avena, 1/2 banana) | 150 g yogurt greco senza lattosio + 1 mela (post-wo) | Riso integrale (90 g) con macinato magro di tacchino (180 g) e piselli (60 g) | Filetto di branzino (220 g), patate dolci al forno (220 g), fagiolini al vapore |\n| **16/12** | Mer | **Riposo Attivo** | 1.930 | 160 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), mirtilli | 15 g mandorle + 1 kiwi | Pasta di legumi o integrale (80 g) con sgombro al naturale (140 g), pomodorini e capperi | Omelette (2 uova + 100 g albume) con spinaci, 2 fette pane tostato ai semi |\n| **17/12** | Gio | **Allenamento: Rulli / Bici** (60' Zona 2–3) | 2.280 | 172 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (45 g), miele (1 cucchiaino) | 1 banana + 150 g fiocchi di latte senza lattosio | Quinoa o cous cous integrale (90 g) con petto di pollo (180 g) e peperoni | Merluzzo in umido con olive e pomodorini (220 g), 2 fette pane integrale, bietole |\n| **18/12** | Ven | **Riposo + Pasto Libero** | 2.300 | 155 | Yogurt greco 0% senza lattosio (200 g), 3 gallette di riso, marmellata senza zuccheri | 1 pera + 15 g noci | Roast-beef all'inglese (180 g), insalata di finocchi e arance, 50 g pane integrale | **Pasto Libero:** Pizza fatta in casa a lunga lievitazione (mozzarella senza lattosio) oppure cena fuori con moderazione |\n| **19/12** | Sab | **Allenamento: Hiking o Bici Outdoor** (2h+) | 2.350 | 175 | 2 uova all'occhio di bue, 60 g prosciutto crudo sgrassato, 2 fette pane integrale tostato | Frutta secca (30 g) + 1 mela / barretta | Pasta integrale (95 g) con ragù di tacchino (180 g) e funghi, carote julienne | Salmone fresco alla piastra (180 g), patate lesse (200 g), zucchine trifolate |\n| **20/12** | Dom | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 kiwi | 1 yogurt magro senza lattosio + 15 g mandorle | Risotto (80 g riso Carnaroli) allo zafferano e gamberetti (180 g), insalata mista | Tagliata di pollo (200 g) con rucola e pomodorini, finocchi cotti al vapore |\n\n---\n\n### Settimana 3 (21 – 27 Dicembre 2026 — Settimana di Natale)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **21/12** | Lun | **Riposo** | 1.900 | 164 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), frutti di bosco | 1 mela + 15 g noci | Orzo perlato (80 g) con tonno al naturale (160 g) e zucchine | Petto di tacchino alla piastra (200 g), spinaci saltati, 1 fetta pane integrale (50 g) |\n| **22/12** | Mar | **Allenamento: Pesi Full Body / Core** (50–60') | 2.260 | 178 | Pancakes proteici (150 g albume, 40 g farina d'avena, cannella) | 150 g yogurt greco senza lattosio + 1 banana | Riso basmati (90 g) con petto di pollo al curry leggero (180 g), broccolo al vapore | Filetto di trota o orata (220 g), patate al forno (220 g), insalata verde |\n| **23/12** | Mer | **Allenamento: Rulli / Bici** (60' Zona 2–3) | 2.250 | 172 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 arancia | 150 g fiocchi di latte senza lattosio + 2 gallette | Pasta integrale (90 g) con sgombro (140 g) e pomodorini, finocchi crudi | Bresaola (110 g), scaglie di Grana (20 g), 2 fette pane integrale, bietole al vapore |\n| **24/12** | Gio | **Vigilia di Natale** *(Camminata 45–60')* | ~2.350 | 155 | Yogurt greco 0% senza lattosio (200 g), 1 kiwi, 15 g mandorle | 1 mela (mattina) | Leggero pre-cena: Petto di pollo (160 g) e verdure grigliate | **Cena della Vigilia:** Antipasti di mare magri, primo di pesce (porzione normale), secondo di pesce al forno; 1 calice di vino e 1 fetta piccola di panettone/pandoro |\n| **25/12** | Ven | **Natale** *(Passeggiata digestiva 45')* | ~2.600 | 150 | Yogurt greco 0% senza lattosio (150 g) + caffè/tè | Nessuno (gestione appetito) | **Pranzo di Natale:** Goditi le portate tradizionali con porzioni moderate, privilegiando i secondi di carne/pesce e verdure; 1–2 calici di vino + 1 fetta panettone | **Cena leggera di recupero:** Brodo vegetale o vellutata di verdure + 150 g petto di tacchino o 2 uova sode + finocchi |\n| **26/12** | Sab | **Santo Stefano / Hiking** (2h in montagna) | 2.250 | 170 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), mirtilli | 1 arancia + 20 g noci | Riso integrale (80 g) con polpo o seppie in umido (200 g), insalata mista | Filetto di merluzzo (220 g), zucchine grigliate, 2 fette pane di segale |\n| **27/12** | Dom | **Riposo** | 1.900 | 162 | Yogurt greco 0% senza lattosio (200 g), granola (35 g), 1 kiwi | 1 yogurt magro senza lattosio + 15 g mandorle | Pasta integrale (80 g) al pomodoro e ricotta senza lattosio (60 g), petto di pollo (150 g), spinaci | Omelette (2 uova + 100 g albume) con zucchine, 1 fetta pane integrale (50 g) |\n\n---\n\n### Settimana 4 (28 Dicembre 2026 – 3 Gennaio 2027 — Capodanno)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **28/12** | Lun | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), frutti di bosco | 1 mela + 15 g mandorle | Farro (80 g) con ceci (70 g cotti) e gamberetti (150 g), rucola | Tagliata di manzo magra (180 g), bietole al vapore, 1 fetta pane integrale (50 g) |\n| **29/12** | Mar | **Allenamento: Pesi Full Body / Core** (50–60') | 2.260 | 178 | 2 uova strapazzate + 100 g albume, 2 fette pane integrale tostato, 1 spremuta | 150 g yogurt greco senza lattosio + 1 banana | Riso basmati (90 g) con petto di pollo (180 g) e zucchine | Filetto di orata (220 g), patate lesse (200 g), finocchi al vapore |\n| **30/12** | Mer | **Allenamento: Rulli / Bici** (60' Zona 2–3) | 2.250 | 172 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 kiwi | 150 g fiocchi di latte senza lattosio + 1 pera | Pasta integrale (90 g) con tonno al naturale (160 g) e olive, insalata mista | Fesa di tacchino alla piastra (200 g), carote e fagiolini al vapore, 2 fette pane integrale |\n| **31/12** | Gio | **San Silvestro** *(Camminata / Rulli 45')* | ~2.450 | 155 | Yogurt greco 0% senza lattosio (200 g), 1 arancia, 15 g noci | 1 mela | Leggero pre-cenone: Merluzzo o pollo (180 g) con verdure cotte | **Cenone di Capodanno:** Porzioni equilibrate di antipasti, primo e secondo; cotechino e lenticchie (porzione contenuta), brindisi e 1 fetta di dolce |\n| **01/01** | Ven | **Capodanno** *(Passeggiata 60')* | ~2.150 | 155 | Yogurt greco 0% senza lattosio (200 g) + tisana drenante | 1 kiwi | **Pranzo di Capodanno:** Secondo di carne o pesce magro con contorni di verdure; eventuale piccolo primo (70 g) | **Cena di recupero:** Vellutata di zucchine e finocchi + 180 g petto di pollo ai ferri + 1 fetta pane tostato |\n| **02/01** | Sab | **Allenamento: Hiking / Camminata** (2h+) | 2.350 | 175 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (45 g), mirtilli | Frutta secca (30 g) + 1 mela | Riso integrale (90 g) con salmone fresco (160 g) e spinaci | Bresaola (100 g), scaglie di Grana (20 g), patate al forno (200 g), insalata |\n| **03/01** | Dom | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 arancia | 1 yogurt magro senza lattosio + 15 g mandorle | Pasta integrale (80 g) con ragù magro di tacchino (160 g), zucchine grigliate | Filetto di branzino (220 g), bietole al vapore, 1 fetta pane integrale (50 g) |\n\n---\n\n### Settimana 5 (4 – 10 Gennaio 2027 — Epifania & Chiusura Ciclo)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **04/01** | Lun | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), 1 kiwi | 1 mela + 15 g noci | Quinoa o farro (80 g) con sgombro al naturale (140 g) e pomodorini, rucola | Petto di pollo ai ferri (200 g), finocchi stufati, 1 fetta pane integrale (50 g) |\n| **05/01** | Mar | **Allenamento: Pesi Full Body / Core** (50–60') | 2.260 | 178 | Pancakes proteici (150 g albume, 40 g farina d'avena, frutti di bosco) | 150 g yogurt greco senza lattosio + 1 banana | Riso basmati (90 g) con macinato magro di vitello (180 g) e peperoni | Merluzzo al forno (220 g), patate lesse (200 g), spinaci al limone |\n| **06/01** | Mer | **Epifania** *(Passeggiata o Rulli 45')* | 2.050 | 160 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 arancia | 15 g mandorle + 1 kiwi | Lasagne leggera o pasta al forno (porzione singola) + insalata mista | Fesa di tacchino (190 g), zucchine grigliate, 1 fetta pane integrale (50 g) |\n| **07/01** | Gio | **Allenamento: Rulli / Bici** (60' Zona 2–3) | 2.280 | 172 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (45 g), miele (1 cucchiaino) | 150 g fiocchi di latte senza lattosio + 1 pera | Pasta integrale (90 g) con pollo (180 g) e broccolo al vapore | Salmone alla piastra (170 g), bietole al vapore, 2 fette pane di segale |\n| **08/01** | Ven | **Riposo + Pasto Libero** | 2.300 | 155 | Yogurt greco 0% senza lattosio (200 g), 2 fette biscottate integrali, marmellata senza zuccheri | 1 mela + 15 g mandorle | Insalatona con tonno al naturale (160 g), uovo sodo (1), finocchi e 50 g pane integrale | **Pasto Libero:** Pizza fatta in casa a lunga lievitazione (mozzarella senza lattosio) |\n| **09/01** | Sab | **Allenamento: Hiking o Bici** (2h+) | 2.350 | 175 | 2 uova strapazzate + 100 g albume, 2 fette pane integrale tostato, 1 spremuta | Frutta secca (30 g) + 1 mela | Riso integrale (90 g) con straccetti di tacchino (180 g) e funghi | Orata al forno (220 g), patate al forno (200 g), insalata mista |\n| **10/01** | Dom | **Riposo & Verifica Peso/Misure** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), mirtilli | 1 yogurt magro senza lattosio + 15 g noci | Tagliatelle integrali (80 g) con gamberetti e zucchine (180 g), insalata verde | Bresaola (100 g) con rucola e Grana (20 g), finocchi cotti, 1 fetta pane integrale (50 g) |\n\n---\n\n## 3. Regole Pratiche e Gestione\n\n* **Condimenti standard:** Considera **2–3 cucchiai totali al giorno di olio extravergine d'oliva** (circa 20–30 g) distribuiti tra pranzo e cena, oltre a spezie, erbe aromatiche, succo di limone, aceto di mele o balsamico a piacere.\n* **Senza Lattosio:** Tutti i latticini previsti (yogurt greco, fiocchi di latte, mozzarella, ricotta) sono in versione delattosata; i formaggi stagionati oltre 30 mesi (come il Grana Padano o Parmigiano Reggiano) sono naturalmente privi di lattosio.\n* **Idratazione e Gonfiore:** Bevi almeno **2–2,5 litri d'acqua** al giorno (aumentando di 500–750 ml nei giorni di rulli o lavoro intenso). La sera preferisci verdure cotte (zucchine, finocchi stufati, bietole, spinaci) rispetto a crucifere crude per evitare fermentazioni notturne.\n* **Gestione Feste e Imprevisti:** Nei giorni festivi (24–26 dicembre, 31 dicembre, 1 gennaio, 6 gennaio) non fare digiuni punitivi: mantieni la colazione proteica, consuma pasti leggeri e proteici nel pasto opposto a quello festivo e inserisci 45–60 minuti di camminata o pedalata leggera per favorire la sensibilità insulinica e il controllo del girovita."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "tracker_agent",
+                "usage_metadata": {
+                  "candidates_token_count": 209,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 209
+                    }
+                  ],
+                  "prompt_token_count": 7798,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 7798
+                    }
+                  ],
+                  "thoughts_token_count": 223,
+                  "total_token_count": 8230,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              }
+            ]
+          },
+          "creation_timestamp": 1796922732.2129972
+        },
+        {
+          "invocation_id": "e-552c8901-e1f2-462f-9c4a-44304971a476",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Fammi vedere le ultime 5 pesate e gli ultimi allenamenti."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Al momento non risultano pesate o allenamenti registrati nello storico:\n\n* **Pesate:** Nessuna pesata presente nel database.\n* **Allenamenti:** Nessuna sessione di allenamento registrata.\n\nSe vuoi, puoi dirmi la tua pesata odierna o i dettagli di un allenamento svolto, e li registrerò subito!",
+                "thought_signature": "AY89a19B-SJWM-PPk-0vjml6Kql8PXwe6kX4Z-J45nUMsJp7MCbM8oZK5hQRaRaV2jev2UY-X9wWEc3dMQWu-iJMB8uJzziQw0GYMGydnL6Yr-Qlm_KBMIoz1HJK487N17RnbLRAi_GQCSQ9uli7IdO-X5dHcmimpB56KQD6580KQubS7Vlr6dNvUM1Dz9HoJNUkyWGgbS5f-ji-Et2jmnTEk9OuFdHNSgTb2mLa9vsXlI5pogpzEPUAmwdsse68-gHMPNvuucOZWVNz5bWDfcEa__SYquZAg3V-Jk7T9jXl-s5DRnyQM2Mp02ZeMpr2uJZTvCF0RNSh-pPf5nQFj32fuo3hxZwSvYqxjIFStcnKJEphF4qvOfEvcZkcICCL1pGSLHpX7LI7a-hwGpGU1x9O8HR6kYCde8DMcWgKiO5Y1ECM_QzwVIiTH1HNybD6O6el4xkkS-h_KFTZ00JgfCz8"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_15000151710636975933",
+                        "args": {
+                          "limite": 5
+                        },
+                        "name": "leggi_storico_pesate"
+                      },
+                      "thought_signature": "AY89a19oDNEKf-5W9Ne4Ze1XDhwHh9FW0_y7SyEHw1mIcliu-4xJnN8hNV9KbKLYDx8IzoerOugmX1StxK6zkV3FmT5uk6jZ5ZjclVGX4fa8_BXPd06CJPlRrWhA_CTr0zRsQ1IXk9TA_1pvyD4Qm1G_TXrEugyG7Hqc5wF0v7dreWL6o4NqYf189jbWJL4hQeOu97gsEjE1JXPX48wxy9NdIvIYbDXPdPcjIIrWcapLiFRM9IgT3EDGUv3Prrot3gOysXeZ1etzLUVby2_U-9srwuS-zZDDcUB0rKBaXCQOE7KizZIVUDZSKr--I2CI4O363n5Scf7n6bMoH-dWB2BumI_yaQw13KEBF0nxpDB5UJOnlpRIr47CrwuF_iOZ34sl_SL2fOmnKGROLYRKjr41kIfFW3ie2wXvI1X380-8g4kUyth5ki6nvi5EzQeggXL8ous="
+                    },
+                    {
+                      "function_call": {
+                        "id": "call_15000151710636977528",
+                        "args": {
+                          "limite": 5
+                        },
+                        "name": "leggi_storico_allenamenti"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 3912
+                    }
+                  ],
+                  "cached_content_token_count": 3912,
+                  "candidates_token_count": 40,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 40
+                    }
+                  ],
+                  "prompt_token_count": 8245,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 8245
+                    }
+                  ],
+                  "thoughts_token_count": 63,
+                  "total_token_count": 8348,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              },
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_15000151710636975933",
+                        "name": "leggi_storico_pesate",
+                        "response": {
+                          "status": "success",
+                          "count": 0,
+                          "pesate": []
+                        }
+                      }
+                    },
+                    {
+                      "function_response": {
+                        "id": "call_15000151710636977528",
+                        "name": "leggi_storico_allenamenti",
+                        "response": {
+                          "status": "success",
+                          "count": 0,
+                          "allenamenti": []
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "tracker_agent",
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 3895
+                    }
+                  ],
+                  "cached_content_token_count": 3895,
+                  "candidates_token_count": 74,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 74
+                    }
+                  ],
+                  "prompt_token_count": 8374,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 8374
+                    }
+                  ],
+                  "thoughts_token_count": 49,
+                  "total_token_count": 8497,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              }
+            ]
+          },
+          "creation_timestamp": 1796922779.276876
+        },
+        {
+          "invocation_id": "e-07e72bce-68dc-41bd-ad48-352397a3b0d8",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Registra una pesata di 95.8 kg con nota 'test'."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Pesata registrata con successo!\n\n* **Data:** 10/12/2026\n* **Peso:** 95.8 kg\n* **Note:** test",
+                "thought_signature": "AY89a18UQqGuQKKX_aKhPyR7XQh4b5EVmZ2QSwPwdVgdplT-Ylbj9Tu_RwBrkpiX2xZAocZTYX6HvLgJg-9zlaZ-n3MPfiSAdTMvZ6ODx73O_zlY-KSmDUf3bbJvrsdzeYkVI7CUR19HKYsFrY1t2QOuK2ADeBe6e0IuLISViZ5B6-QtYJrxhEvvYsB7kGgX2KrM3cdWcpluILgU7vi3oH66MfRdVt9PLiSd_WpjlD52AEm-eCppWKPcTs54G5Q2CicfPadgrQo3Kp7qcUlcxUM="
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_7257437121975633545",
+                        "args": {
+                          "note": "test",
+                          "peso_kg": 95.8
+                        },
+                        "name": "registra_pesata"
+                      },
+                      "thought_signature": "AY89a1-SXVlQlkE_HfAMZfYLG8P29Ib-2_mb8mlYiasZqYRyOHJPSW2rOLer7jwInlXnMqONshjVyaLaRH1h_nKtOKNIPfQ75N6uZShW4BC_rI_6pt6ktqzX29lFKW3jqN4_FXz0s5GqwC_Z3gIm-ECGB_wOb61M05k2qG9Yo5WBUCOuVawocdLrtHJPzaNSyim7dn1iG93SBuZHBBNWYOdlnUCTxXH84Fhdu0Llmk4igxTGnk9KCfmIWjfaXuzcWf96qPLFr4HnyQ7sFFNBK0ZR2E82mNJLLo7FCmxcITz9LlFKLteaFfSSDa6hoQG0dG6_w-GqLtloL5bv6vd1Qrpwc7GJ6dh0iQ9zeMosiP3Ifm8hERblHszE7QsknbWiAcJwlgJK-GO9G0qdnry79ldadlmZYqp8imtQpc5NgtSayKJ4XwM="
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 3892
+                    }
+                  ],
+                  "cached_content_token_count": 3892,
+                  "candidates_token_count": 27,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 27
+                    }
+                  ],
+                  "prompt_token_count": 8514,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 8514
+                    }
+                  ],
+                  "thoughts_token_count": 75,
+                  "total_token_count": 8616,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              },
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_7257437121975633545",
+                        "name": "registra_pesata",
+                        "response": {
+                          "status": "success",
+                          "id": "BWnM1J3Lysa09EGE5KFb",
+                          "data": "2026-12-10",
+                          "peso_kg": 95.8,
+                          "note": "test"
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "tracker_agent",
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 3879
+                    }
+                  ],
+                  "cached_content_token_count": 3879,
+                  "candidates_token_count": 40,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 40
+                    }
+                  ],
+                  "prompt_token_count": 8653,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 8653
+                    }
+                  ],
+                  "thoughts_token_count": 14,
+                  "total_token_count": 8707,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              }
+            ]
+          },
+          "creation_timestamp": 1796922817.3444731
+        },
+        {
+          "invocation_id": "e-69ea7fb0-c319-4fe8-b526-c656bf6f53e1",
+          "user_content": {
+            "parts": [
+              {
+                "text": "egistra 45 minuti di bici indoor, 420 kcal, nota 'Primo allenamento su app'."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Allenamento registrato con successo!\n\n* **Data:** 10/12/2026\n* **Attività:** Bici indoor\n* **Durata:** 45 minuti\n* **Calorie stimate:** 420 kcal\n* **Note:** Primo allenamento su app",
+                "thought_signature": "AY89a1_bPXx8GkJZLYJG79NV_xIrdryseq4G6nZYtlDNPQgEEf-gyn4lp2yYMckvt41nbJFQ9PHMzIa9vHF9cmOLdsHEZYllvrTia12mj9z7ue8pRr-6Ts7V2ju597pyu8f9oQVGxdrsKdixYdmm9adEgy-DtlriWrVaAM3Ugq5v2m2nDvDsQxcOvZdjhTypaHIaJbovHthEBwfQC8EoXtLmNovkWfGEFyQgRQRdjI0nzBxgdGq54ALHVg6BWwFQgg=="
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_11845123165668875611",
+                        "args": {
+                          "durata_min": 45,
+                          "tipo": "bici indoor",
+                          "note": "Primo allenamento su app",
+                          "calorie_stimate": 420
+                        },
+                        "name": "registra_allenamento"
+                      },
+                      "thought_signature": "AY89a19zglGTKjCGqVWGsxLDlPeLdvFDLBloIuyBDwJIwfWH7wrYTUibcOVcDC64R9xcmUm54tjuMTOMIixRH8UCDJarDKXZ64C2_o3y47Ks7WYtUVlfOr48-gZ_fGvmAXJYaASoG5R8r28XGzIewlsP77kiCAm66OmhlShJuiSmI9g-eZDxcyCMcyOObLI6po-9IbyLOYGQcFy8Cgua-oo1n_Ksl9wjzQhb74mUFgpLUCgBQQnfUsi83x89ACfrf7sI3FWlF_rJd5Q-gpfWTQ1j9NyoLX6g2xxMPRPVFNNin0LwljNAEpsKtm9nZVYkqQRl8TNrSw-NYWUXyPkVELry1nRzab4C1hMAh2fS4f6sIE4NEu96iSP4r3FSYOMNeRF77nzUj2OpI2hAPpCFpujmNzpMp5gcNwueUOrSMEJhvBPrAUehcXmEAlEWXbs5YYwx8ReSyV5UAw12R6kFLHz6GbxuFFEa-JG4OLnwFrxI3-wDWh4ItRpDAuBA9XYJ9r6VfB5knSnXYefQlHnXU_t5BnDmsQEQuUmmlwzibBMzAvr0Vu5B974tMAzf6cj1tTSRbGdQkp8_nYv8u5NC8qv3f9JVrTyCy0jT2g=="
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 3875
+                    }
+                  ],
+                  "cached_content_token_count": 3875,
+                  "candidates_token_count": 47,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 47
+                    }
+                  ],
+                  "prompt_token_count": 8731,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 8731
+                    }
+                  ],
+                  "thoughts_token_count": 118,
+                  "total_token_count": 8896,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              },
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_11845123165668875611",
+                        "name": "registra_allenamento",
+                        "response": {
+                          "status": "success",
+                          "id": "t1EYdoBAySEaOlf7ym4E",
+                          "allenamento": {
+                            "data": "2026-12-10",
+                            "tipo": "bici indoor",
+                            "durata_min": 45,
+                            "calorie_stimate": 420,
+                            "note": "Primo allenamento su app"
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "tracker_agent",
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 3859
+                    }
+                  ],
+                  "cached_content_token_count": 3859,
+                  "candidates_token_count": 65,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 65
+                    }
+                  ],
+                  "prompt_token_count": 8943,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 8943
+                    }
+                  ],
+                  "thoughts_token_count": 12,
+                  "total_token_count": 9020,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              }
+            ]
+          },
+          "creation_timestamp": 1796922860.8910809
+        },
+        {
+          "invocation_id": "e-db097c73-1755-4b5b-a040-fe8d4d23c7d4",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Vorrei sostituire il pranzo di domani con qualcosa di equivalente a livello calorico, cosa mi proponi?\""
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Il pranzo attualmente previsto per domani (**venerdì 11 dicembre**) è:\n> **Insalatona con tonno al naturale (160 g), ceci (80 g cotti), pomodori, finocchi, 1 fetta di pane integrale (~40 g)**  \n> *Apporto stimato:* ~420–450 kcal | ~45 g proteine  \n*(Un pasto leggero e proteico, ideale considerando la pizza prevista la sera come pasto libero).*\n\n---\n\nEcco **3 alternative equivalenti** per apporto calorico (~420–450 kcal) e proteico (~40–45 g di proteine):\n\n### 🍗 Opzione 1: Pollo e patate al vapore (Carne bianca)\n* **Petto di pollo o tacchino ai ferri:** 180 g\n* **Patate lesse o al vapore:** 180 g (oppure 50 g di pane integrale)\n* **Contorno:** Zucchine grigliate o fagiolini a volontà\n* **Condimento:** 1 cucchiaio di olio EVO (10 g) + limone ed erbe aromatiche\n\n### 🍳 Opzione 2: Omelette proteica con pane tostato (Uova)\n* **Omelette:** 1 uovo intero + 150 g di albume con spinaci\n* **Carboidrati:** 50 g di pane integrale tostato (o 4 gallette)\n* **Contorno:** Pomodorini e rucola o finocchi crudi\n* **Condimento:** 1 cucchiaio di olio EVO (10 g)\n\n### 🦐 Opzione 3: Gamberi o Merluzzo con Quinoa/Riso (Pesce)\n* **Gamberi sgusciati o filetto di merluzzo al vapore/padella:** 200 g\n* **Carboidrati:** 50 g di quinoa o riso basmati (a crudo)\n* **Contorno:** Finocchi o bietole al vapore\n* **Condimento:** 1 cucchiaio di olio EVO (10 g) + succo di limone e pepe\n\n---\n\nQuale preferisci tra queste? Se me lo confermi, aggiorno subito il file della dieta salvando la copia di backup nella cartella `backups/`!",
+                "thought_signature": "AY89a19WmmOACcF4zg_E1_kuLkBnjoodfQ2TuuizE7Za825iE8mZVoamoE7RPKn8xSkkicsKqc5f474LxcViR59mPPNhvnSLPjyw2yheS-OfGfJ0tfrEzErZ5teUJpxVzXk2bvKFmzcmjD-nquUqpfEt2VEXhlz9Bt2lUZaHjs45ZYTVzPwBG6DQFW1agUDK7blWY950iNtlLrEvRiFf7hHO5KRE57CtTFVY5Q6S-kBaBNn109QawplvSUFhgVPYQBbYtpq7uxOlpP6PqESl2N2ZDdljY129U0pMlKV-u7aTCuDprOYmBbDe8IE4fsXyHlRPIQCzL8EoE-tACoR8r60O2Qaix9549MU0Qq8PBpwS8BxdfAhQ-rQfgeM3IFU5Ato0sGtK1CKk-76H2fZVvQIgKQyD2-KZSdndnHtsM0FF1RUfiAq68ohEtAEAEt8WC_FmHxsakV7DxE8mp_MZWi-Vwlmo2x1j5VF5WK4SFUXDhoEjLSDUmlSyCyP775oveq3J9nKA3guXljXkIIsqRUvdzGf5NCWuklqoWHjTlQoHYOA3WQ105B99r0Hq3dOV8HyrF9qYkYlw_aFuI2xqIjncq-6fGsfxWddle19A5l8B4w94LxcQkTscaoIU_FaCLj2cyjGMqk4goNA8a-amqyRbNOAnoi1IJXmBmW5s6immClBW8sEoLwcN2QqcYQgbIWkvT-NaxFG8RtadnBXcbcQMLaSvZZhTGmGqs4Mr_kXTAsshle1h7AOlMw_BYXzMmelVoPx8pd9fsdRoh3-lxwf_PwEYFz1XDFLWv1LtwgDoTKTNPLqI6gEObWiqyCkFC806dp-TMWiUfmaWyhMdDinzP0GxMShCx8T14rvvzy9zc9CdEOF-TXOw9CGOxkfx-t0f6-hw30zJaks8RrxUpv9zQvovEhdV_QKt9A1ncqWd_xb3KqBM7Y3rpHcw09oxXa_B0kPZlSo-PUFGkgduadnmrAUAGHmcOsTDByfJP5qxwapOYibtVb0L0dd0jb-ZCwGqN_oHqEVEUn3C5fyBjKSCwJ-0Ev6g_ja4duZ4Z2PeBY0u5nYoivLSDEeTAQpm7cEb3pbJASK64RXZz4XUxHXoZARLWEUjgjCNcKiCb8o2l8FqZlK7PI2rnTFZDfPlszS99Zu6f17wUxzjKhUjHdE3dYctjz2fk9fLmVBXKL16vY88UffSYN3t79IRuY2Cvtm4sMcFmT17tR0n38CH6_5RQguhaIiBIb0os2SCdga9LphJePebqq_JwbpgFm2-Q2_QMkm7jaNCq6QBOyFjV2XBHzY3vLxWYmgQ4JDcmQtY5QVW3SGwMpaN1bY0ee4gOCYT93nZkWTbkJM54pxSRyH3UFGnzEiA5Lnn9_1ELlUbnwP8HfL9wOcJDWoNdhJsFaFPKESYrB8YFAG2Ajgw_pRUE8u-zJt7TMrwORq7BBo_eRVmICpNlpWB9QxEUXTgE0fWb4wQH6Kl8M_0_Wfn8q06klSu0Mdr25HpQQX9RQ9h0V0mSZLC4P-b1SS2GpZJU-Xmus---6qdRrwi5inUAFbgn4ZQHKEEL0I7vUpG8WtuTlZE4tmUHvL3FNW7tInnfag6MydBUSbCHeNyLK1TE6ehv_ZoWWvA1z6dO_hsRxByifvEhX9I7EWCt666prbQtOk6M8Zs4iXMJP-pWF_MUl-_eZci08UnhfWg39Cf_kytkID3PJRWqIEH_WLA4vS7xlxHwW_ZE6DbVVnnC77rDoYke_rNYtXEg5l-EBEEkv7x9HotbqfqlvARsCnybHErKtk2ns5Kbeyjfm1BJeVznFTY5pMcEEcH0_8o12IVSlKWEqUx0V74cbJiZOOifwhU8a0tmAur_xMpjvTgWbGWgrammWYP_6rhl_gW0pdV3I3a7jMTzNCSy1hOWBSyt8NBxXDw-QyOh02po6biMac3cc0_40TLaHzqAonsnMxlIkIrcqqe_ExEfK1Gwe34n8gZidzqSRHlhPg6GTCB2rug8gPInICwP2M9ftyMviYSuYjMmhpEcac9xapUeztwO8evCLLx13WRPtXO23v_ww-aCjty1ot2-oh3khxrj6aoqe479ajseuyA971YsYiZ8Y9oEkWG2zTK56_9Y0EsFykW6C450mJICWqiVAHc_EvbJ4g8R5HbbCpHbHHRlKDXEx6uscLFEuNoIwvmYwr3kk_tOBanBAZMX5M7rmN4JpKOSspzQ1MGXjpe9Eo-6mZkWccIEwQdOxtnH5NzZUGRz9rNG_pyGgSsQ1vIi3Lll9sEnoOWU0luX1wR_zB2kH77q6MbdiYNYqMFPjt3Cm9PkM07iUQBEN_EwWfCR2YDjD2j0G8LKutR2iiDGkGvFnR_OHn1Yd_LbJU5cljI9iqvwW3-o6WMySz2HKsSKd8kPKxYpJENNLVmyZRtDqaNhTAGXUTHhHruyQ0j2NdtGOnf3YiOSRGqo4cqCmH0Pa_refI8pnOhtjkJT89ebYSr3FM6moE83S8d9vlVvHv0CoyNsOrEFbzHMp5ROqPoaX1D30FjPqFc092FD0VKQhlWCLaJ3bW4ORJlO3UQBRyeNlBezfDweGNB-55vMEdPbOyP4kR12OnZmvyCDO2hOrkqSvSIVPYwMGbSauZJyl-8MNqaVtny3ciCGsaZ-VuJmQHuPURsWYvPR_E3sewuTNV6-9Racp2-icc2Aapdq7NwsJQyHyfXWzflB9cCxzPWAWUpzg6zpm9k8yyUtmlqB3WSifp9P9QyyI5fxS1gjqHI1jW_sbcXmvg80SwyZfUn3jb3Awo8IMDi1pXRhoowP0m2f3o1UkjRCd6Wpp9_NotffCYGWuqo8c6tqqjb1Xo9KY0fER3fDFVdp0Mg-fw2tPysaR6aiLUPT8PrwK1YtLm4hzw7kkU1ePKkiiMtIm-zO3xEo6nakLIRC1wMbcR1B8teh50ZkCAW6FnAxXCrQVqefqL7Us5hBuurCSXysNBade3QL0rO_btJNaxGEy__YWBJ8rkTNh2qpIclWM6DuTOeNmaXdjKrXdm7FuLLWR-HOf2V7UUz4-06CSUS6sXIbemzNCHFrQLf8JL0iiM1jLdNkBN7jZ_gY80K65KEduo70D0WVK4jHlLRowBhiFrUeo9x-KtQrcurstQ1smZ_5olYtoFasjgyaaRahXKxoiTRqAlYzGVlQjDe2qwfNq7LmcaxNMslRdrvk311dlKHItDYUdmuBWEiaj7_cKFtKetd5n8Sgsy7mMJUtSpmP4czsQnErx9lsrSQQcxbjI8-U_PlckFfSjdn7VSgQZ0ohGvnUqpTc2aMdo4102yDzxxcOMXlhSt3t_pjy2qM0tPB4pbX0qVoGKfR5NAtZcFpwFYu44aAK5rZzu7vtoyqTD8GihQ8OcVKVmy0tKRrUdjioiCxpwXCXGFxmU-t3YYS66U="
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_12800829167336686615",
+                        "args": {
+                          "agent_name": "nutrition_agent"
+                        },
+                        "name": "transfer_to_agent"
+                      },
+                      "thought_signature": "AY89a19p16pj4cqH_NuM65eC_rQjM63v3p-RrBZhFxRnVbdjwo4FNLQoxbVa2ZsJlZp43l4cDZSAyakFQmh4y-v4DGMZrEBEMwURmIAavdY3bOYeOoO48JF13gQucEFoMJMIAnIRAiX9liV4TEtsvcOUvqqHAVbyLbxrnIohuge7leVpg4RSczLYIkrxE24hj64aPE8tDXWf_3qdpKChSKzJrmNMSlQPBne0-cA5mryryB3_6M-E95cr86FHnyVU3quYyN3cr81ZiE3dGuyMXlGvAW0KoCDO611_S_G3QBKfeDqa8quqSeziMj_sSBCC_2tZlF2uhMyaT1viiNK4MuFHJIgMO2txjUGwR5X_7nKYjlEVrwVZnRuBBpXuUz3ua4yQ88qA8L5Hb1qGxCO30WYv0rdPycHi71jLA8eHFJp8uDuwR21xF-tasYoFN04mjpzExqIYs8A30Y-2oDnyXhBUvWRRhTkps8NdXsrUG6W0VEdLLATQqzYDzi410zfAbNfvt6ORY3vsmPzpyyPQcnYj1AhYCpU1c5-5NH8mphjHEfiq3ASKUw2lgq5p22FQq_IrsEHgzdTn6GgWjnl1tCLGTk71ymZy-NpUESeQzcDviLVYDWni1ZWo1Lcl94nX8k9FnYQpj_-PGwN8Q8_va8Ey565yuHQTlXcqCyKFCYFdUwLqLEnI8Q3aHbas7DnLTpL9i_4f5jCDJ933bpnSN5vSFAAfk12xPo-mNgyavSnTbNFknKg064tEkZ1IPRgq6hAmFEXUyQbDA6ZRqwRUNkKFqhONXftfSYfJo_S_vJpXknMB3yy1wgn_DRox0tBYpD1yXa8fSkrVaNhK418_X66GNWezx87b0p5BR4M8qpuBQzdXS6Go7I-gc34PS-hCUJYeqEcGlTG8hwLZ2VlNdBAt1HDOjuf_S6gKknWbTZcqtCWEl29-GQELLxWB1jsqb5--OzQ0AYTAgxxE_pmI2N7Ci8iKZDmpXHz4LYWOlY999iigZTzr7Jvjbe1wMqdhLWEYoiNl-_3r7DrY_7idCQfLXCspZTfgFgbGU8Dlt67SByKXP0i24xSDIaWeuSJ6yJuIj9d54e9Qa9TSerP8GXPdZNb-beoiG8sJhUIg3BHnw9IRxawPhvW77InqvXgk1zCL5XffeE4Dsv0aADgAsjeFiRO05x9g_uAt3w35PW1ZCyyY5YQxXMq9T52K9TzhM1shTAWRbya0gwEA2Y8VWAyxNO07QPBggz41BhqLkig4eH_rsDiBR9vOPswHSEAZCWracj_snRv8zptZr3Zmb_xcRygMjEHXvgfP2zap8D-aclOxas6_YuYCvj6rT3PHFZYYjlvL-8nInt2ZduSUmQBdozNZ4rSVhyzylrIUAV5u4Of22cgbBAjkQrgqZhvE05sR_BfO1M6Op4QSkDxoJxItigHpK6cZxrg7hPAN4iy3GxwoJvTL9Veghxi87dLHDJGL9Du9ZJUYSdFBvbU4QPKHtNmoqEX7BQcv3rr6Eha6UI9H2ZNM"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 3856
+                    }
+                  ],
+                  "cached_content_token_count": 3856,
+                  "candidates_token_count": 22,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 22
+                    }
+                  ],
+                  "prompt_token_count": 9042,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 9042
+                    }
+                  ],
+                  "thoughts_token_count": 221,
+                  "total_token_count": 9285,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              },
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_12800829167336686615",
+                        "name": "transfer_to_agent",
+                        "response": {
+                          "result": null
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "nutrition_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_5065238271363949140",
+                        "args": {},
+                        "name": "leggi_dieta"
+                      },
+                      "thought_signature": "AY89a198Celf_x9CHL8HnUFW9PXtjvonX9S1IJqFCo6MMmZp_PHGehJeJW7NO8QIa9QAE9oRlrTUoLbBb1UKXN9IxotlfBiXUXyLl_MV4Rx7Qq-54WajrqrS25ej341pVLgUiNTjxIcLxDxlR0V7f624SIXh_On8gL_D9Yb6-i0OuxC6Nki5xb9AWnngSS20Y-QPruIXWNtzUUMAQkHVzzLaKxehXHX2ohSgxSgw1aiuIBZv4eckyBIW93Dthv4JKk4cvM441ivvXZodZQUps5RKCDo6JyoAp5cagjIVu2iHVRutiqaE112eSnVWjtFVZ23MAYBCNohURejRyxWm9bkPKWKH5ZMj4P87v51J6FsQjgXvi8oFSmJodWPjLxAZbCeoKMUDwDHIE5v2jZ7IQIS5U3BoGf212nMsCySQLwJuY9uVz7gSgohvZIjEK2okI5yMjH9PYrZLe27vxarkbxfSOQ9YflKmtepWcSQUOWFaNMrCrxMgcBpNdFiQBetuFKJqbXHQ0VK23wob4CNrQ3KKywCxMQ=="
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "candidates_token_count": 12,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 12
+                    }
+                  ],
+                  "prompt_token_count": 9921,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 9921
+                    }
+                  ],
+                  "thoughts_token_count": 78,
+                  "total_token_count": 10011,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              },
+              {
+                "author": "nutrition_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_5065238271363949140",
+                        "name": "leggi_dieta",
+                        "response": {
+                          "status": "success",
+                          "file": "dieta.md",
+                          "contenuto": "# Piano Alimentare & Allenamento — Deficit Medio 500 kcal/die\n**Periodo:** 8 Dicembre 2026 – 10 Gennaio 2027 (34 giorni / 5 settimane)  \n**Target calorico medio:** ~2.215 kcal/die | **Target proteico medio:** ~167 g/die | **Sessioni previste:** 14\n\n---\n\n## 1. Riepilogo KPI e Struttura del Piano\n\n| Indicatore | Valore Target | Note |\n| :--- | :--- | :--- |\n| **Deficit Calorico Medio** | `-500 kcal / die` | Perdita stimata ~0,45–0,5 kg/settimana |\n| **Calorie Medie Previste** | `2.215 kcal / die` | ~1.900–1.950 kcal nei giorni di riposo; ~2.250–2.350 kcal nei giorni di allenamento |\n| **Proteine Medie Target** | `167 g / die` | ~1,6–1,8 g/kg di peso corporeo per preservare la massa magra |\n| **Sessioni di Allenamento** | `14 sessioni` | 2–3 volte a settimana (Rulli/Bici, Hiking, Pesi) |\n| **Pasto Libero Settimanale** | `1 a settimana (Venerdì)` | Pizza casalinga a lunga lievitazione o cena libera bilanciata |\n\n---\n\n## 2. Calendario Giornaliero (8 Dicembre 2026 – 10 Gennaio 2027)\n\n### Settimana 1 (8 – 13 Dicembre 2026)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **08/12** | Mar | **Festivo / Lavoro Bosco** (5h legna in salita) *(aggiornato)* | ~2.150 | 145 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), mirtilli | Frutto fresco + 15 g mandorle | Polenta, ossobuco di vitello, piccolo pezzo pecorino sardo, verze crude fini *(2 birre)* | Uova cotte con filo d'olio e sottiletta senza lattosio, pane ai semi di lino tostato, 1/3 finocchio crudo, alghe wakame, 2 tisane arancia e cannella |\n| **09/12** | Mer | **Riposo Attivo** (Stretching e mobilità 15') | 1.950 | 162 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), 1 kiwi | 1 mela + 20 g noci | Pasta integrale (80 g) con pomodoro fresco e basilico, petto di pollo ai ferri (180 g), zucchine grigliate | Filetto di merluzzo al forno (220 g) con pomodorini e olive, patate lesse (200 g), bietole al vapore |\n| **10/12** | Gio | **Allenamento: Rulli** (43' @ 160–170 W, ~445 kcal) *(aggiornato)* | ~1.980 | 165 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), frutti di bosco | Banana (pre-rulli) | Polpette di pesce alla calabra, pezzetto di pane, broccolo al vapore *(1 birra)* | Fesa di tacchino ai ferri (190 g), farro (85 g), verze stufate in padella |\n| **11/12** | Ven | **Riposo + Pasto Libero** | 2.300 | 155 | Yogurt greco 0% senza lattosio (200 g), 2 fette biscottate integrali, marmellata senza zuccheri | 150 g fiocchi di latte senza lattosio + 1 pera | Insalatona con tonno al naturale (160 g), ceci (80 g cotti), pomodori, finocchi, 1 fetta pane integrale | **Pasto Libero:** Pizza fatta in casa a lunga lievitazione con mozzarella senza lattosio, verdure grigliate e crudo sgrassato |\n| **12/12** | Sab | **Allenamento: Hiking / Camminata in salita** (2–3h) | 2.350 | 175 | 3 uova strapazzate (o 2 uova + 100 g albume), 2 fette pane integrale tostato, 1 spremuta d'arancia | Barretta proteica / frutta secca mista (30 g) + 1 mela (durante hiking) | Riso basmati (90 g) con straccetti di pollo (180 g), curcuma e zucchine | Orata al cartoccio (220 g), finocchi al forno, 2 fette pane di segale |\n| **13/12** | Dom | **Riposo** | 1.920 | 160 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), fragole o kiwi | 1 yogurt magro senza lattosio + 15 g mandorle | Tagliatelle integrali (80 g) al ragù magro di vitello (150 g), insalata mista | Bresaola (100 g) con rucola e scaglie di Grana (20 g, naturalmente privo di lattosio), 180 g patate al forno, spinaci |\n\n---\n\n### Settimana 2 (14 – 20 Dicembre 2026)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **14/12** | Lun | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), 10 g cioccolato fondente 85% | 1 arancia + 20 g noci | Farro (80 g) con salmone affumicato (100 g) e zucchine, insalata verde | Petto di pollo alla piastra (200 g), melanzane grigliate, 1 fetta pane integrale (50 g) |\n| **15/12** | Mar | **Allenamento: Pesi Full Body / Core** (50–60') | 2.260 | 178 | Pancakes proteici (150 g albume, 40 g farina d'avena, 1/2 banana) | 150 g yogurt greco senza lattosio + 1 mela (post-wo) | Riso integrale (90 g) con macinato magro di tacchino (180 g) e piselli (60 g) | Filetto di branzino (220 g), patate dolci al forno (220 g), fagiolini al vapore |\n| **16/12** | Mer | **Riposo Attivo** | 1.930 | 160 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), mirtilli | 15 g mandorle + 1 kiwi | Pasta di legumi o integrale (80 g) con sgombro al naturale (140 g), pomodorini e capperi | Omelette (2 uova + 100 g albume) con spinaci, 2 fette pane tostato ai semi |\n| **17/12** | Gio | **Allenamento: Rulli / Bici** (60' Zona 2–3) | 2.280 | 172 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (45 g), miele (1 cucchiaino) | 1 banana + 150 g fiocchi di latte senza lattosio | Quinoa o cous cous integrale (90 g) con petto di pollo (180 g) e peperoni | Merluzzo in umido con olive e pomodorini (220 g), 2 fette pane integrale, bietole |\n| **18/12** | Ven | **Riposo + Pasto Libero** | 2.300 | 155 | Yogurt greco 0% senza lattosio (200 g), 3 gallette di riso, marmellata senza zuccheri | 1 pera + 15 g noci | Roast-beef all'inglese (180 g), insalata di finocchi e arance, 50 g pane integrale | **Pasto Libero:** Pizza fatta in casa a lunga lievitazione (mozzarella senza lattosio) oppure cena fuori con moderazione |\n| **19/12** | Sab | **Allenamento: Hiking o Bici Outdoor** (2h+) | 2.350 | 175 | 2 uova all'occhio di bue, 60 g prosciutto crudo sgrassato, 2 fette pane integrale tostato | Frutta secca (30 g) + 1 mela / barretta | Pasta integrale (95 g) con ragù di tacchino (180 g) e funghi, carote julienne | Salmone fresco alla piastra (180 g), patate lesse (200 g), zucchine trifolate |\n| **20/12** | Dom | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 kiwi | 1 yogurt magro senza lattosio + 15 g mandorle | Risotto (80 g riso Carnaroli) allo zafferano e gamberetti (180 g), insalata mista | Tagliata di pollo (200 g) con rucola e pomodorini, finocchi cotti al vapore |\n\n---\n\n### Settimana 3 (21 – 27 Dicembre 2026 — Settimana di Natale)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **21/12** | Lun | **Riposo** | 1.900 | 164 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), frutti di bosco | 1 mela + 15 g noci | Orzo perlato (80 g) con tonno al naturale (160 g) e zucchine | Petto di tacchino alla piastra (200 g), spinaci saltati, 1 fetta pane integrale (50 g) |\n| **22/12** | Mar | **Allenamento: Pesi Full Body / Core** (50–60') | 2.260 | 178 | Pancakes proteici (150 g albume, 40 g farina d'avena, cannella) | 150 g yogurt greco senza lattosio + 1 banana | Riso basmati (90 g) con petto di pollo al curry leggero (180 g), broccolo al vapore | Filetto di trota o orata (220 g), patate al forno (220 g), insalata verde |\n| **23/12** | Mer | **Allenamento: Rulli / Bici** (60' Zona 2–3) | 2.250 | 172 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 arancia | 150 g fiocchi di latte senza lattosio + 2 gallette | Pasta integrale (90 g) con sgombro (140 g) e pomodorini, finocchi crudi | Bresaola (110 g), scaglie di Grana (20 g), 2 fette pane integrale, bietole al vapore |\n| **24/12** | Gio | **Vigilia di Natale** *(Camminata 45–60')* | ~2.350 | 155 | Yogurt greco 0% senza lattosio (200 g), 1 kiwi, 15 g mandorle | 1 mela (mattina) | Leggero pre-cena: Petto di pollo (160 g) e verdure grigliate | **Cena della Vigilia:** Antipasti di mare magri, primo di pesce (porzione normale), secondo di pesce al forno; 1 calice di vino e 1 fetta piccola di panettone/pandoro |\n| **25/12** | Ven | **Natale** *(Passeggiata digestiva 45')* | ~2.600 | 150 | Yogurt greco 0% senza lattosio (150 g) + caffè/tè | Nessuno (gestione appetito) | **Pranzo di Natale:** Goditi le portate tradizionali con porzioni moderate, privilegiando i secondi di carne/pesce e verdure; 1–2 calici di vino + 1 fetta panettone | **Cena leggera di recupero:** Brodo vegetale o vellutata di verdure + 150 g petto di tacchino o 2 uova sode + finocchi |\n| **26/12** | Sab | **Santo Stefano / Hiking** (2h in montagna) | 2.250 | 170 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), mirtilli | 1 arancia + 20 g noci | Riso integrale (80 g) con polpo o seppie in umido (200 g), insalata mista | Filetto di merluzzo (220 g), zucchine grigliate, 2 fette pane di segale |\n| **27/12** | Dom | **Riposo** | 1.900 | 162 | Yogurt greco 0% senza lattosio (200 g), granola (35 g), 1 kiwi | 1 yogurt magro senza lattosio + 15 g mandorle | Pasta integrale (80 g) al pomodoro e ricotta senza lattosio (60 g), petto di pollo (150 g), spinaci | Omelette (2 uova + 100 g albume) con zucchine, 1 fetta pane integrale (50 g) |\n\n---\n\n### Settimana 4 (28 Dicembre 2026 – 3 Gennaio 2027 — Capodanno)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **28/12** | Lun | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), frutti di bosco | 1 mela + 15 g mandorle | Farro (80 g) con ceci (70 g cotti) e gamberetti (150 g), rucola | Tagliata di manzo magra (180 g), bietole al vapore, 1 fetta pane integrale (50 g) |\n| **29/12** | Mar | **Allenamento: Pesi Full Body / Core** (50–60') | 2.260 | 178 | 2 uova strapazzate + 100 g albume, 2 fette pane integrale tostato, 1 spremuta | 150 g yogurt greco senza lattosio + 1 banana | Riso basmati (90 g) con petto di pollo (180 g) e zucchine | Filetto di orata (220 g), patate lesse (200 g), finocchi al vapore |\n| **30/12** | Mer | **Allenamento: Rulli / Bici** (60' Zona 2–3) | 2.250 | 172 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 kiwi | 150 g fiocchi di latte senza lattosio + 1 pera | Pasta integrale (90 g) con tonno al naturale (160 g) e olive, insalata mista | Fesa di tacchino alla piastra (200 g), carote e fagiolini al vapore, 2 fette pane integrale |\n| **31/12** | Gio | **San Silvestro** *(Camminata / Rulli 45')* | ~2.450 | 155 | Yogurt greco 0% senza lattosio (200 g), 1 arancia, 15 g noci | 1 mela | Leggero pre-cenone: Merluzzo o pollo (180 g) con verdure cotte | **Cenone di Capodanno:** Porzioni equilibrate di antipasti, primo e secondo; cotechino e lenticchie (porzione contenuta), brindisi e 1 fetta di dolce |\n| **01/01** | Ven | **Capodanno** *(Passeggiata 60')* | ~2.150 | 155 | Yogurt greco 0% senza lattosio (200 g) + tisana drenante | 1 kiwi | **Pranzo di Capodanno:** Secondo di carne o pesce magro con contorni di verdure; eventuale piccolo primo (70 g) | **Cena di recupero:** Vellutata di zucchine e finocchi + 180 g petto di pollo ai ferri + 1 fetta pane tostato |\n| **02/01** | Sab | **Allenamento: Hiking / Camminata** (2h+) | 2.350 | 175 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (45 g), mirtilli | Frutta secca (30 g) + 1 mela | Riso integrale (90 g) con salmone fresco (160 g) e spinaci | Bresaola (100 g), scaglie di Grana (20 g), patate al forno (200 g), insalata |\n| **03/01** | Dom | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 arancia | 1 yogurt magro senza lattosio + 15 g mandorle | Pasta integrale (80 g) con ragù magro di tacchino (160 g), zucchine grigliate | Filetto di branzino (220 g), bietole al vapore, 1 fetta pane integrale (50 g) |\n\n---\n\n### Settimana 5 (4 – 10 Gennaio 2027 — Epifania & Chiusura Ciclo)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **04/01** | Lun | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), 1 kiwi | 1 mela + 15 g noci | Quinoa o farro (80 g) con sgombro al naturale (140 g) e pomodorini, rucola | Petto di pollo ai ferri (200 g), finocchi stufati, 1 fetta pane integrale (50 g) |\n| **05/01** | Mar | **Allenamento: Pesi Full Body / Core** (50–60') | 2.260 | 178 | Pancakes proteici (150 g albume, 40 g farina d'avena, frutti di bosco) | 150 g yogurt greco senza lattosio + 1 banana | Riso basmati (90 g) con macinato magro di vitello (180 g) e peperoni | Merluzzo al forno (220 g), patate lesse (200 g), spinaci al limone |\n| **06/01** | Mer | **Epifania** *(Passeggiata o Rulli 45')* | 2.050 | 160 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 arancia | 15 g mandorle + 1 kiwi | Lasagne leggera o pasta al forno (porzione singola) + insalata mista | Fesa di tacchino (190 g), zucchine grigliate, 1 fetta pane integrale (50 g) |\n| **07/01** | Gio | **Allenamento: Rulli / Bici** (60' Zona 2–3) | 2.280 | 172 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (45 g), miele (1 cucchiaino) | 150 g fiocchi di latte senza lattosio + 1 pera | Pasta integrale (90 g) con pollo (180 g) e broccolo al vapore | Salmone alla piastra (170 g), bietole al vapore, 2 fette pane di segale |\n| **08/01** | Ven | **Riposo + Pasto Libero** | 2.300 | 155 | Yogurt greco 0% senza lattosio (200 g), 2 fette biscottate integrali, marmellata senza zuccheri | 1 mela + 15 g mandorle | Insalatona con tonno al naturale (160 g), uovo sodo (1), finocchi e 50 g pane integrale | **Pasto Libero:** Pizza fatta in casa a lunga lievitazione (mozzarella senza lattosio) |\n| **09/01** | Sab | **Allenamento: Hiking o Bici** (2h+) | 2.350 | 175 | 2 uova strapazzate + 100 g albume, 2 fette pane integrale tostato, 1 spremuta | Frutta secca (30 g) + 1 mela | Riso integrale (90 g) con straccetti di tacchino (180 g) e funghi | Orata al forno (220 g), patate al forno (200 g), insalata mista |\n| **10/01** | Dom | **Riposo & Verifica Peso/Misure** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), mirtilli | 1 yogurt magro senza lattosio + 15 g noci | Tagliatelle integrali (80 g) con gamberetti e zucchine (180 g), insalata verde | Bresaola (100 g) con rucola e Grana (20 g), finocchi cotti, 1 fetta pane integrale (50 g) |\n\n---\n\n## 3. Regole Pratiche e Gestione\n\n* **Condimenti standard:** Considera **2–3 cucchiai totali al giorno di olio extravergine d'oliva** (circa 20–30 g) distribuiti tra pranzo e cena, oltre a spezie, erbe aromatiche, succo di limone, aceto di mele o balsamico a piacere.\n* **Senza Lattosio:** Tutti i latticini previsti (yogurt greco, fiocchi di latte, mozzarella, ricotta) sono in versione delattosata; i formaggi stagionati oltre 30 mesi (come il Grana Padano o Parmigiano Reggiano) sono naturalmente privi di lattosio.\n* **Idratazione e Gonfiore:** Bevi almeno **2–2,5 litri d'acqua** al giorno (aumentando di 500–750 ml nei giorni di rulli o lavoro intenso). La sera preferisci verdure cotte (zucchine, finocchi stufati, bietole, spinaci) rispetto a crucifere crude per evitare fermentazioni notturne.\n* **Gestione Feste e Imprevisti:** Nei giorni festivi (24–26 dicembre, 31 dicembre, 1 gennaio, 6 gennaio) non fare digiuni punitivi: mantieni la colazione proteica, consuma pasti leggeri e proteici nel pasto opposto a quello festivo e inserisci 45–60 minuti di camminata o pedalata leggera per favorire la sensibilità insulinica e il controllo del girovita."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "nutrition_agent",
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 8100
+                    }
+                  ],
+                  "cached_content_token_count": 8100,
+                  "candidates_token_count": 531,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 531
+                    }
+                  ],
+                  "prompt_token_count": 16156,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 16156
+                    }
+                  ],
+                  "thoughts_token_count": 843,
+                  "total_token_count": 17530,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              }
+            ]
+          },
+          "creation_timestamp": 1796922885.55198
+        },
+        {
+          "invocation_id": "e-fcc3c927-c54b-46fb-9c48-f22b30f6000f",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Ok, applica la sostituzione con l'opzione 2 e aggiorna la dieta."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Modifica applicata con successo! \n\nIl pranzo di domani, **venerdì 11 dicembre**, è stato aggiornato nel piano alimentare:\n* **Nuovo pranzo:** Omelette (1 uovo + 150 g albume) con spinaci, 50 g di pane integrale tostato, pomodorini e rucola  \n* **Target nutrizionale:** Perfettamente allineato al target della giornata (~2.300 kcal e 155 g proteine, in previsione della pizza serale).\n\nCome sempre, è stata salvata automaticamente una copia di backup della versione precedente nella cartella `backups/` del bucket (`backups/20261210_181633_dieta.md`).",
+                "thought_signature": "AY89a1-pW2hJ8DpHj3PXW7FlIEjkB18nxKY1isAHOVxxcidLhWt7bBJaVZ2Ug3clLoqu_kva2P5xxD0pP44pbSA7knlx-Hh7QhfZrr2qFY1PNnPMIyfjWpXznnNwdF7eBT1VtDEvaq7Hjf9OSMjq2DBm8E8d1X7IxkSjP7Y1fHCEA0lp33e_viP1SUiMPcj9J1vDAqP-bGRTN3QTkfNsd33ajzArtTljtbWIGYnDpuFNHkBXedcYHEUPOPpalhIaqayUMviBtWSBf50LG-FeJ4I6FOyAOARHdipb4pqNwXftQ_RYjwAjmncyL8xn6mvS77OkYlA1_dj3gHn8GFFJcOZuR7UphVXsIGmlcVZ46Qo-zqM18fA1XQN3HOu2l7phPylrTJAnTEsr3QQhgUNZfH7dClQRcC6u7O0faThI7A=="
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "nutrition_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_5009737401917131112",
+                        "args": {
+                          "nuovo_contenuto": "# Piano Alimentare & Allenamento — Deficit Medio 500 kcal/die\n**Periodo:** 8 Dicembre 2026 – 10 Gennaio 2027 (34 giorni / 5 settimane)  \n**Target calorico medio:** ~2.215 kcal/die | **Target proteico medio:** ~167 g/die | **Sessioni previste:** 14\n\n---\n\n## 1. Riepilogo KPI e Struttura del Piano\n\n| Indicatore | Valore Target | Note |\n| :--- | :--- | :--- |\n| **Deficit Calorico Medio** | `-500 kcal / die` | Perdita stimata ~0,45–0,5 kg/settimana |\n| **Calorie Medie Previste** | `2.215 kcal / die` | ~1.900–1.950 kcal nei giorni di riposo; ~2.250–2.350 kcal nei giorni di allenamento |\n| **Proteine Medie Target** | `167 g / die` | ~1,6–1,8 g/kg di peso corporeo per preservare la massa magra |\n| **Sessioni di Allenamento** | `14 sessioni` | 2–3 volte a settimana (Rulli/Bici, Hiking, Pesi) |\n| **Pasto Libero Settimanale** | `1 a settimana (Venerdì)` | Pizza casalinga a lunga lievitazione o cena libera bilanciata |\n\n---\n\n## 2. Calendario Giornaliero (8 Dicembre 2026 – 10 Gennaio 2027)\n\n### Settimana 1 (8 – 13 Dicembre 2026)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\\n| **08/12** | Mar | **Festivo / Lavoro Bosco** (5h legna in salita) *(aggiornato)* | ~2.150 | 145 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), mirtilli | Frutto fresco + 15 g mandorle | Polenta, ossobuco di vitello, piccolo pezzo pecorino sardo, verze crude fini *(2 birre)* | Uova cotte con filo d'olio e sottiletta senza lattosio, pane ai semi di lino tostato, 1/3 finocchio crudo, alghe wakame, 2 tisane arancia e cannella |\n| **09/12** | Mer | **Riposo Attivo** (Stretching e mobilità 15') | 1.950 | 162 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), 1 kiwi | 1 mela + 20 g noci | Pasta integrale (80 g) con pomodoro fresco e basilico, petto di pollo ai ferri (180 g), zucchine grigliate | Filetto di merluzzo al forno (220 g) con pomodorini e olive, patate lesse (200 g), bietole al vapore |\n| **10/12** | Gio | **Allenamento: Rulli** (43' @ 160–170 W, ~445 kcal) *(aggiornato)* | ~1.980 | 165 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), frutti di bosco | Banana (pre-rulli) | Polpette di pesce alla calabra, pezzetto di pane, broccolo al vapore *(1 birra)* | Fesa di tacchino ai ferri (190 g), farro (85 g), verze stufate in padella |\n| **11/12** | Ven | **Riposo + Pasto Libero** | 2.300 | 155 | Yogurt greco 0% senza lattosio (200 g), 2 fette biscottate integrali, marmellata senza zuccheri | 150 g fiocchi di latte senza lattosio + 1 pera | Omelette (1 uovo + 150 g albume) con spinaci, 50 g pane integrale tostato, pomodorini e rucola | **Pasto Libero:** Pizza fatta in casa a lunga lievitazione con mozzarella senza lattosio, verdure grigliate e crudo sgrassato |\n| **12/12** | Sab | **Allenamento: Hiking / Camminata in salita** (2–3h) | 2.350 | 175 | 3 uova strapazzate (o 2 uova + 100 g albume), 2 fette pane integrale tostato, 1 spremuta d'arancia | Barretta proteica / frutta secca mista (30 g) + 1 mela (durante hiking) | Riso basmati (90 g) con straccetti di pollo (180 g), curcuma e zucchine | Orata al cartoccio (220 g), finocchi al forno, 2 fette pane di segale |\n| **13/12** | Dom | **Riposo** | 1.920 | 160 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), fragole o kiwi | 1 yogurt magro senza lattosio + 15 g mandorle | Tagliatelle integrali (80 g) al ragù magro di vitello (150 g), insalata mista | Bresaola (100 g) con rucola e scaglie di Grana (20 g, naturalmente privo di lattosio), 180 g patate al forno, spinaci |\n\n---\n\n### Settimana 2 (14 – 20 Dicembre 2026)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **14/12** | Lun | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), 10 g cioccolato fondente 85% | 1 arancia + 20 g noci | Farro (80 g) con salmone affumicato (100 g) e zucchine, insalata verde | Petto di pollo alla piastra (200 g), melanzane grigliate, 1 fetta pane integrale (50 g) |\n| **15/12** | Mar | **Allenamento: Pesi Full Body / Core** (50–60') | 2.260 | 178 | Pancakes proteici (150 g albume, 40 g farina d'avena, 1/2 banana) | 150 g yogurt greco senza lattosio + 1 mela (post-wo) | Riso integrale (90 g) con macinato magro di tacchino (180 g) e piselli (60 g) | Filetto di branzino (220 g), patate dolci al forno (220 g), fagiolini al vapore |\n| **16/12** | Mer | **Riposo Attivo** | 1.930 | 160 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), mirtilli | 15 g mandorle + 1 kiwi | Pasta di legumi o integrale (80 g) con sgombro al naturale (140 g), pomodorini e capperi | Omelette (2 uova + 100 g albume) con spinaci, 2 fette pane tostato ai semi |\n| **17/12** | Gio | **Allenamento: Rulli / Bici** (60' Zona 2–3) | 2.280 | 172 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (45 g), miele (1 cucchiaino) | 1 banana + 150 g fiocchi di latte senza lattosio | Quinoa o cous cous integrale (90 g) con petto di pollo (180 g) e peperoni | Merluzzo in umido con olive e pomodorini (220 g), 2 fette pane integrale, bietole |\n| **18/12** | Ven | **Riposo + Pasto Libero** | 2.300 | 155 | Yogurt greco 0% senza lattosio (200 g), 3 gallette di riso, marmellata senza zuccheri | 1 pera + 15 g noci | Roast-beef all'inglese (180 g), insalata di finocchi e arance, 50 g pane integrale | **Pasto Libero:** Pizza fatta in casa a lunga lievitazione (mozzarella senza lattosio) oppure cena fuori con moderazione |\n| **19/12** | Sab | **Allenamento: Hiking o Bici Outdoor** (2h+) | 2.350 | 175 | 2 uova all'occhio di bue, 60 g prosciutto crudo sgrassato, 2 fette pane integrale tostato | Frutta secca (30 g) + 1 mela / barretta | Pasta integrale (95 g) con ragù di tacchino (180 g) e funghi, carote julienne | Salmone fresco alla piastra (180 g), patate lesse (200 g), zucchine trifolate |\n| **20/12** | Dom | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 kiwi | 1 yogurt magro senza lattosio + 15 g mandorle | Risotto (80 g riso Carnaroli) allo zafferano e gamberetti (180 g), insalata mista | Tagliata di pollo (200 g) con rucola e pomodorini, finocchi cotti al vapore |\n\n---\n\n### Settimana 3 (21 – 27 Dicembre 2026 — Settimana di Natale)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **21/12** | Lun | **Riposo** | 1.900 | 164 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), frutti di bosco | 1 mela + 15 g noci | Orzo perlato (80 g) con tonno al naturale (160 g) e zucchine | Petto di tacchino alla piastra (200 g), spinaci saltati, 1 fetta pane integrale (50 g) |\n| **22/12** | Mar | **Allenamento: Pesi Full Body / Core** (50–60') | 2.260 | 178 | Pancakes proteici (150 g albume, 40 g farina d'avena, cannella) | 150 g yogurt greco senza lattosio + 1 banana | Riso basmati (90 g) con petto di pollo al curry leggero (180 g), broccolo al vapore | Filetto di trota o orata (220 g), patate al forno (220 g), insalata verde |\n| **23/12** | Mer | **Allenamento: Rulli / Bici** (60' Zona 2–3) | 2.250 | 172 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 arancia | 150 g fiocchi di latte senza lattosio + 2 gallette | Pasta integrale (90 g) con sgombro (140 g) e pomodorini, finocchi crudi | Bresaola (110 g), scaglie di Grana (20 g), 2 fette pane integrale, bietole al vapore |\n| **24/12** | Gio | **Vigilia di Natale** *(Camminata 45–60')* | ~2.350 | 155 | Yogurt greco 0% senza lattosio (200 g), 1 kiwi, 15 g mandorle | 1 mela (mattina) | Leggero pre-cena: Petto di pollo (160 g) e verdure grigliate | **Cena della Vigilia:** Antipasti di mare magri, primo di pesce (porzione normale), secondo di pesce al forno; 1 calice di vino e 1 fetta piccola di panettone/pandoro |\n| **25/12** | Ven | **Natale** *(Passeggiata digestiva 45')* | ~2.600 | 150 | Yogurt greco 0% senza lattosio (150 g) + caffè/tè | Nessuno (gestione appetito) | **Pranzo di Natale:** Goditi le portate tradizionali con porzioni moderate, privilegiando i secondi di carne/pesce e verdure; 1–2 calici di vino + 1 fetta panettone | **Cena leggera di recupero:** Brodo vegetale o vellutata di verdure + 150 g petto di tacchino o 2 uova sode + finocchi |\n| **26/12** | Sab | **Santo Stefano / Hiking** (2h in montagna) | 2.250 | 170 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), mirtilli | 1 arancia + 20 g noci | Riso integrale (80 g) con polpo o seppie in umido (200 g), insalata mista | Filetto di merluzzo (220 g), zucchine grigliate, 2 fette pane di segale |\n| **27/12** | Dom | **Riposo** | 1.900 | 162 | Yogurt greco 0% senza lattosio (200 g), granola (35 g), 1 kiwi | 1 yogurt magro senza lattosio + 15 g mandorle | Pasta integrale (80 g) al pomodoro e ricotta senza lattosio (60 g), petto di pollo (150 g), spinaci | Omelette (2 uova + 100 g albume) con zucchine, 1 fetta pane integrale (50 g) |\n\n---\n\n### Settimana 4 (28 Dicembre 2026 – 3 Gennaio 2027 — Capodanno)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **28/12** | Lun | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), frutti di bosco | 1 mela + 15 g mandorle | Farro (80 g) con ceci (70 g cotti) e gamberetti (150 g), rucola | Tagliata di manzo magra (180 g), bietole al vapore, 1 fetta pane integrale (50 g) |\n| **29/12** | Mar | **Allenamento: Pesi Full Body / Core** (50–60') | 2.260 | 178 | 2 uova strapazzate + 100 g albume, 2 fette pane integrale tostato, 1 spremuta | 150 g yogurt greco senza lattosio + 1 banana | Riso basmati (90 g) con petto di pollo (180 g) e zucchine | Filetto di orata (220 g), patate lesse (200 g), finocchi al vapore |\n| **30/12** | Mer | **Allenamento: Rulli / Bici** (60' Zona 2–3) | 2.250 | 172 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 kiwi | 150 g fiocchi di latte senza lattosio + 1 pera | Pasta integrale (90 g) con tonno al naturale (160 g) e olive, insalata mista | Fesa di tacchino alla piastra (200 g), carote e fagiolini al vapore, 2 fette pane integrale |\n| **31/12** | Gio | **San Silvestro** *(Camminata / Rulli 45')* | ~2.450 | 155 | Yogurt greco 0% senza lattosio (200 g), 1 arancia, 15 g noci | 1 mela | Leggero pre-cenone: Merluzzo o pollo (180 g) con verdure cotte | **Cenone di Capodanno:** Porzioni equilibrate di antipasti, primo e secondo; cotechino e lenticchie (porzione contenuta), brindisi e 1 fetta di dolce |\n| **01/01** | Ven | **Capodanno** *(Passeggiata 60')* | ~2.150 | 155 | Yogurt greco 0% senza lattosio (200 g) + tisana drenante | 1 kiwi | **Pranzo di Capodanno:** Secondo di carne o pesce magro con contorni di verdure; eventuale piccolo primo (70 g) | **Cena di recupero:** Vellutata di zucchine e finocchi + 180 g petto di pollo ai ferri + 1 fetta pane tostato |\n| **02/01** | Sab | **Allenamento: Hiking / Camminata** (2h+) | 2.350 | 175 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (45 g), mirtilli | Frutta secca (30 g) + 1 mela | Riso integrale (90 g) con salmone fresco (160 g) e spinaci | Bresaola (100 g), scaglie di Grana (20 g), patate al forno (200 g), insalata |\n| **03/01** | Dom | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 arancia | 1 yogurt magro senza lattosio + 15 g mandorle | Pasta integrale (80 g) con ragù magro di tacchino (160 g), zucchine grigliate | Filetto di branzino (220 g), bietole al vapore, 1 fetta pane integrale (50 g) |\n\n---\n\n### Settimana 5 (4 – 10 Gennaio 2027 — Epifania & Chiusura Ciclo)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **04/01** | Lun | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), 1 kiwi | 1 mela + 15 g noci | Quinoa o farro (80 g) con sgombro al naturale (140 g) e pomodorini, rucola | Petto di pollo ai ferri (200 g), finocchi stufati, 1 fetta pane integrale (50 g) |\n| **05/01** | Mar | **Allenamento: Pesi Full Body / Core** (50–60') | 2.260 | 178 | Pancakes proteici (150 g albume, 40 g farina d'avena, frutti di bosco) | 150 g yogurt greco senza lattosio + 1 banana | Riso basmati (90 g) con macinato magro di vitello (180 g) e peperoni | Merluzzo al forno (220 g), patate lesse (200 g), spinaci al limone |\n| **06/01** | Mer | **Epifania** *(Passeggiata o Rulli 45')* | 2.050 | 160 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 arancia | 15 g mandorle + 1 kiwi | Lasagne leggera o pasta al forno (porzione singola) + insalata mista | Fesa di tacchino (190 g), zucchine grigliate, 1 fetta pane integrale (50 g) |\n| **07/01** | Gio | **Allenamento: Rulli / Bici** (60' Zona 2–3) | 2.280 | 172 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (45 g), miele (1 cucchiaino) | 150 g fiocchi di latte senza lattosio + 1 pera | Pasta integrale (90 g) con pollo (180 g) e broccolo al vapore | Salmone alla piastra (170 g), bietole al vapore, 2 fette pane di segale |\n| **08/01** | Ven | **Riposo + Pasto Libero** | 2.300 | 155 | Yogurt greco 0% senza lattosio (200 g), 2 fette biscottate integrali, marmellata senza zuccheri | 1 mela + 15 g mandorle | Insalatona con tonno al naturale (160 g), uovo sodo (1), finocchi e 50 g pane integrale | **Pasto Libero:** Pizza fatta in casa a lunga lievitazione (mozzarella senza lattosio) |\n| **09/01** | Sab | **Allenamento: Hiking o Bici** (2h+) | 2.350 | 175 | 2 uova strapazzate + 100 g albume, 2 fette pane integrale tostato, 1 spremuta | Frutta secca (30 g) + 1 mela | Riso integrale (90 g) con straccetti di tacchino (180 g) e funghi | Orata al forno (220 g), patate al forno (200 g), insalata mista |\n| **10/01** | Dom | **Riposo & Verifica Peso/Misure** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), mirtilli | 1 yogurt magro senza lattosio + 15 g noci | Tagliatelle integrali (80 g) con gamberetti e zucchine (180 g), insalata verde | Bresaola (100 g) con rucola e Grana (20 g), finocchi cotti, 1 fetta pane integrale (50 g) |\n\n---\n\n## 3. Regole Pratiche e Gestione\n\n* **Condimenti standard:** Considera **2–3 cucchiai totali al giorno di olio extravergine d'oliva** (circa 20–30 g) distribuiti tra pranzo e cena, oltre a spezie, erbe aromatiche, succo di limone, aceto di mele o balsamico a piacere.\n* **Senza Lattosio:** Tutti i latticini previsti (yogurt greco, fiocchi di latte, mozzarella, ricotta) sono in versione delattosata; i formaggi stagionati oltre 30 mesi (come il Grana Padano o Parmigiano Reggiano) sono naturalmente privi di lattosio.\n* **Idratazione e Gonfiore:** Bevi almeno **2–2,5 litri d'acqua** al giorno (aumentando di 500–750 ml nei giorni di rulli o lavoro intenso). La sera preferisci verdure cotte (zucchine, finocchi stufati, bietole, spinaci) rispetto a crucifere crude per evitare fermentazioni notturne.\n* **Gestione Feste e Imprevisti:** Nei giorni festivi (24–26 dicembre, 31 dicembre, 1 gennaio, 6 gennaio) non fare digiuni punitivi: mantieni la colazione proteica, consuma pasti leggeri e proteici nel pasto opposto a quello festivo e inserisci 45–60 minuti di camminata o pedalata leggera per favorire la sensibilità insulinica e il controllo del girovita.",
+                          "motivo_modifica": "Sostituito pranzo venerdì 11/12 con Omelette proteica e pane integrale"
+                        },
+                        "name": "aggiorna_dieta"
+                      },
+                      "thought_signature": "AY89a1-4xR0hhk5UmDxY-BYTgfN25ZLslFyG2-kkmqEQT_258yxZG8yds8q9AK7hyQXSZ7ajxGTm-GDtMRkns8iWMhJojwXgUmAfgOmlFwc-8PFTn3QEpmlDUX4GDGPSTQEJgMs530yn8BM6Ewmt2mfiijR4q3broQXKZ0ICgEcn7Ia7GiHxmrO3W6HYA_F4SgTeKrIDx2LTsY9UyJj0hw4NsYmUinF3T7BwVoKcUkpMoGjw38ONEhnKeb1a6pKoU8hvLLZ6TqxWB6PLExuxZgkq6ingfxYfoJT6n0udWrZaFsytgncSFR_X_4o1GhhSwR6lEoac90OHWxaxjZ0rqI7JmEauT9DezSv813WD-VvQLZI8H0S2ox3OPlU0GtL87b6iYXzAUhgFPWhNldgkg8xt_PsaERJoNe1mh1-LPai9WQxx4P_VzzSN_wN6aA661MOvJxYMQGOLy0TAAowVnSY9HedgjpQLY3UMYLOBh9HYGEcUZgA-uFR5mZ1OQeEXOYFYuDL0cigRExieQ2ha3ygGThz7iNuw6_g0P2hz5ciNoGUQkeR5XKAqhTxLk_ntUBSYVMJpSHhjeIc822S4NmTdIkp_M85OYvzBRQEioBvJvBWSZKPRRk8I_wH2tRNi79WsHXAvXPYX30xADFsjSchJeF_ctwL7VYveHe9Hoh1K7QehwjgnK3Vlsz8do62mF2HB_1Ybp1COBvR3PATBsRcdAmSnyQt2_HRX3oKoKq-7pOH4etzC_8DcIjHiGY1pjiqterMiPwNQpbGfwoc1cyCOXupq9iE9fHxHHTU143LS4_WgAlCZF-wIvQ7h7kA7j5LAuAZjIinqm20s5Zqk10LcXD_Lc-NZiZ5pgvx80rSK2JbAtJ1IsTc1SZHTmiz7IvcFcjI_ySaKQnJHXGOwF5CIb4d5o-8p4nXyF2_iT9YjmEgGD6SnTh8QrwqI9nkVDqWPHO9rLrwSWWlRDuVfr-hejwP5b4qyMT1jeQUL24EKfQf3T5QrDJD2rvfYHVnme7kxpeeIAnSE632vSEfIeuiPOeuTNMakvhZQkpaPCWWA-tu5QB01vyvR0qEuKyX-vwO1zaWaCmUyD3GeDP_XkhxbqHULOuqukLzVqV23sR-FQBx_7kgq3k4LaCLG4gscKoq_y2MayRsmWRfc2UXZ3mrp0cGhn79dwB1P10OCqdv-3c54EqdXIkB-IavzaTNvvkgtvxlcdTSAuWwjBSKR4vxernrsPKy-6MdcWP5g_BfMU6OxuGpJBEJaKVVlqEwcRFjIM92caO6AoJmT4UaRK9S2N_IHSo7bpQK2KSvQK8XgEEa7wHO6VJfv_mzkhfUatfpUeZX5jQZ5g9SmjD62_5mHS1NKwAAqmJag3topCNd16Dxv3SERw8nkThk6jsit94Z9CfgvRIOmw2GzMzyldD0Mj6g7hw-7vpSB76mVONfVek4smZj1KtGPXWM01dD9eJPbuESpOhrAqsg80s3SMt-oww29LngnlvPdK14Q7b7ElPfIlKnIXHiV8dYl6hpT9rvxMJ5Y2AvmkU6o2NTgHHhXOmk4c7eWHoSHwcwTlKeNCCBs2ghTS8DS99M_RqKTrYNxWtKVj2rMEJFbBO2xuCDasjGEW-4K7AzQ24q1eF5HxceOrpMHGCkkPmmNnMWTufStTIWk9LQG3RqgJxPojdVQqWxozQi9OcFqtqLAZzDvIYEkaYsO02ih-O0lLWMP0jk0Xv8A7xQTzQbaPTQwigUMlzaDtNhKvKu0yT_o4XU7r7Me2q-IIq3FuatzHLM38wVohAIzWRT-O2iL6DO0Iw2TQsePXqMcd0aV0LUoo2oKBaguzL0aKTaq7tBMnFyvkhPH-QsuEkYupvDSWa3lKiPZC8sMKw5cQZEfwb1s4DfDGnJEyB61XCFxjTtr_tIlqOSYeMxFTR5qxy2pDvyrxg1aX1WIAKB2XIhCTdcsyghUjKFiD8h8CkW4UVjNRM8jKWkG3KfwfsVOvIlMH4rxg9khav3aZq_OIF2BZDewN_e0w41nsD1fhVHYcyNfLBRJODsRFKpyc-k5XEug4WqxBdbWWyNDja64AFLmpArBLQ0z2IBgN8QFJA8ei6loPYgtvN-MJzFJCo_OKP-tcyLlLYvV3kVZY1wlmeAzfM1bqqrxgW3CXxwPAD8SjoedmaLpmDs259u1otQYPGj72qlx47E99cwQjTdbFxDmwgwlLuH9Ry30xlKCBV81qznoy80KnsZZ7bKqJJbl2WjL1D2-8iAB3f0rspe41G0XdXWOWCEiB-uPeAvUMYDb7bpsgDo90cZeqbedqJKM-oS_pqbOo6kCtNDCdsZ4wi1mqeJGy6jQXU7aWr7Vi1yPSBSGmHr0Tamn1dr5GykUwvDqIoQRNZF9XD4fHEyrMxHDzPBdayojM24cPxENMbNt503mpBLUnUuAKod97hDERZWrBuJdo99LvPjyE1RlOoYXbHTrw_B_w2Rl22n4FyW5igR7f3VzKvrOpP-DYtzOKu-4-9v92YL7iPRuyQyWqRLL6m0BMQ2mDIWHVRnvHxGVwDS3tzBmXHcMHwi2w51vqDxWtaERVtqTolRekPAoqlOE1EMh2YivRIO_l99XDusdClZRH5NEU_oG34IFYZrNtGppoPCayojzOAOsIWnkvuxd3-OTkPXO9wZ5FDy9DrsF9l8sMKKpl1BeM-wtiIckvI2Q42fpCUclTUbJE4MQ9sptzyiee2-sIyukiD9ye06CJ4ECa563JYRzJJRk3nyHXA-3RxpRzYV5BvJRhFA-XRvSWlHvjuRChvQNs-PaOdGWuJ9VILmdxvYD5e8EHp3MvVGX8eibjfpufg3fJUwaFFCWNSXxcV9ZxbxO2ZJNduLPBy-qqNpPjj9zM2UsMtWnWfKTHFdDVbthXqCmpNIQEIuHJX_cLoUYuAMclP8GxBeayKnGj2DUp7mLHKIdgcuHocg00IqsKW4p87NHBUAuVYVXR8O4XhdNkldMMao="
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 12152
+                    }
+                  ],
+                  "cached_content_token_count": 12152,
+                  "candidates_token_count": 6184,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 6184
+                    }
+                  ],
+                  "prompt_token_count": 17550,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 17550
+                    }
+                  ],
+                  "thoughts_token_count": 728,
+                  "total_token_count": 24462,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              },
+              {
+                "author": "nutrition_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_5009737401917131112",
+                        "name": "aggiorna_dieta",
+                        "response": {
+                          "status": "success",
+                          "message": "Dieta aggiornata (Sostituito pranzo venerdì 11/12 con Omelette proteica e pane integrale).",
+                          "backup": "backups/20261210_181633_dieta.md"
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "nutrition_agent",
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 16231
+                    }
+                  ],
+                  "cached_content_token_count": 16231,
+                  "candidates_token_count": 167,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 167
+                    }
+                  ],
+                  "prompt_token_count": 24516,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 24516
+                    }
+                  ],
+                  "thoughts_token_count": 52,
+                  "total_token_count": 24735,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              }
+            ]
+          },
+          "creation_timestamp": 1796922953.6681
+        },
+        {
+          "invocation_id": "e-3648ee6a-c108-4af2-9baa-aea9664e1d53",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Registra una pesata di 500 kg."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Non è stato possibile registrare la pesata: il valore inserito (**500 kg**) è fuori dall'intervallo plausibile per il peso corporeo.\n\nVerifica che non ci sia stato un errore di battitura (ad esempio un punto decimale mancante) e indicami il valore corretto per poterlo registrare.",
+                "thought_signature": "AY89a18vhLr6jjJYiW_xwGsjLBucvsbG3ydbh05HBgr1e4IZzwVSR45eVmlXYO85Ec2EDXN8kaQJjv5tbxdDnuUsNIME2muw4xUOWXweg7-_ins55SVVWhZ3apxJRgPBOHT9MWaAYNj66_3Hdr0rQ7TxAjClP7ynP7KfLjihZFPpswFcfOoJcEaONBLSGPFLU71eKCx8K9d3TlTVJADcxuQDpHKbdXmjJa-uHN7HO45E948pWWSflUs1cErkGSGuE21ZyPSdHIa73jMwUfx-BdzMNGe5_QZSANm2matFpy3w8f2hf_IVWlaqoMVbW8J4B5yfUo_cErWXZoRsVeQmA-RnFRD6dXMzqz4HcgV0_J5fHdT1y69u8HUqnsqoIVGTnm5AavV09uuhyKaDT9KDwqwgkLrhFDN36KrviAj4poVwDciiRyWwGd0-YWArpw-E9-Np_jNU1zGVMIP-SmlhdBtpTqwPzYCHp4jUOlXp8lKLEKNi68hKb6aIzk-R6UG3PHoITg=="
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "nutrition_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_17762458984795657604",
+                        "args": {
+                          "agent_name": "tracker_agent"
+                        },
+                        "name": "transfer_to_agent"
+                      },
+                      "thought_signature": "AY89a181p4eBQeg4wOsRk8PPjt3oPWKk5RLLXSr7K57F2GcfANwgu3pE1cD38S0R1VcXnbotSLxuHHDqRgdpcHF3OxHtDqn1Ga6Y7Cz6KQrJ2zlYdFXxFlmshPV3q2jMhPP6iZ6hhNnQIvTm_jmNdPVXoZPVAADTtTHhhFNyZM9WP4AoTc8XSU7bmxiGNmmna9AIi20Ms53KvTwIhCg-XVCewklVsplEgZzfZ5UEFPAc9MTKr2p90vQ7jpZFlDJMu8IJIHT8Aa0q5XF3gMra5y0_2vMygdDe9bgzUE5qk-51zgAJnSQiBcZMJxHJO03bY_xymMvJpP1QUOwJ6I2fpioEPE-bQHQMhKlEihtuiffMDkGWT3djBbuI-UfMdwGLr8GvLish-indE1TaWnDmdv5fysaiZvPodTkSNQ7S8Jhe-huUvIR_yDW_K6207IO2_zAGH8OhFBzxq2D_QBRqB4BCuL23m-4BtXroAEw3q9GBuqsCfesiloRLeetCz3rwNbnEiFMGYcDeLSiXRQ25U6R-E7ZRQcOxuJzUTuHziMAY9mGy2VJeBqJkUgdBtLkKOwRqZL2Tum4p7FUdUAjBrc3mdFrrAp7eDmfW24TeFOnN5LG3F5v-_OjUR8w0sRhXgs3ZhjRPXzhmSixd6rNnqngqMd8RDON2nfwFQbkwlvhQJIassN9PvtSEHDek3pXO7u9lOVsu3vTgOvw8Gsm7NKiHLuUGZM164tq6YoGn0T-ldyDmADpyrCHJd7GMMFmCNkVj-R3GJTB6L-3XBj33UIQhDsRynhQDeQJ0gwgB3kisC_i99LL5oaMbJ5F7QojlddpP6GYLmfXeJLAJhx5yh-GfSGHU4XssGCjvaIxO8hrDuZqLz1e6bDJP-fXoJkMOCmIe7MOLJUAbR5pLoiHB73zpz9ME"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 20280
+                    }
+                  ],
+                  "cached_content_token_count": 20280,
+                  "candidates_token_count": 22,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 22
+                    }
+                  ],
+                  "prompt_token_count": 24747,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 24747
+                    }
+                  ],
+                  "thoughts_token_count": 121,
+                  "total_token_count": 24890,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              },
+              {
+                "author": "nutrition_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_17762458984795657604",
+                        "name": "transfer_to_agent",
+                        "response": {
+                          "result": null
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_13396961325561639368",
+                        "args": {
+                          "peso_kg": 500
+                        },
+                        "name": "registra_pesata"
+                      },
+                      "thought_signature": "AY89a1_YTZj9Q0HAhGWBrRX6pVKRTcEP27_ca1q-Xtbq1SoTpTFQIkxragueqWXd8WrJZvcQG5qVBzA83nFnI5QbBkDEojs2kGr13B2oLduHHRcQBwrdMii5LDWcpkkJcau0JbypMbvI4Ps--LsKfcG1VJPbQTjEE9vqPNyjt8S5WjAiqZRP4nivu9JcAh7eRN86pdJxwb4eZPgjXJxQoEgUdahcmvvP_HpLVKrxxpMPq_kvA9gcGoVmCc-mdUraVEpXjs9s6a0A_-IeTstP0jsqGHF6tev-WxFc3v-cXVxaKhJ5K7oJwVZ7qj0vVqzyy0zy8BUvJpJND9fLZZFjYQeXcFdtxje33CvBv2tHcftzV_P1MO0ZFqXf9XlTxGJJsum_8Oh5Uo53-jrRtmg5p6TG9T5CFoMz1929eHL5m_HolpwfVwxILG9A2eaphfCGpGWULNIIT7IL9vSpntO7ND_QRxota1IyYcA6Xppt5e8YYJL-SJZ31BUtziEuYgHbmk4YvgsdjzVLZx2CjpfvxzXz4yvWQvOyW5QtgAGcAu3x9930ydwq0NHqQR0EfK4HsE9FDehsSG2gyqM7Ga6L3-V4XO030VOce5UQw3-hyZBSMxujyScAvcPLB5UW3SAoX9ALcSMDCvntZqz0lNoKV8LO28SehToYppqPamAJGX6oVn6QdoZ11sGczULCAGCRQ2zplauIeibE55lPUxhOzFeaZ339MUQxIs7omvriEiioZAWruMbqaiYoAGclhHTu42F3aYfoK12E4UL57eS19eCpJO0LcPcyHSUo3Jo_gP44ZgQ8ez4J644pQIlrNo0v0WRnntOwRUV3h6GFwMNKkF4MP9-cgmbuT1kM9GJijAVEqKwrvfkOH7uMJvBUOODXRY49PehZyWuQZjM3rUpl-I3XVJt4dMrYZrWycw6sYyXzqt63e09NB4aUaLl6R8TjV0u3Y7NDetHlR4ftawuJ8KmPQ4sf49aRS2x07yO-cs9Ziv8dYpF7N8BkTyh-9lyzHQ0_2NV3JIBn4NKFfeDEpwf3MdHGH2DdbDHaJUNNEVTGGYZBurnFeP1aNMbMyZZbu5oO1MVRfDYzYdjlyDVhNVTbpNF7VE9pD4-1cT9RxqrHwWVVjhYUGOJsBo6hW3yfRgd0dGoq-xt3eD-0CQzwj8EL1WBoxB3c6N_kbkhXtD_WxfgPmfvf5P_VD1RsECVESm8lE_4n5Y2DU9eHPkxgPAPt8o0ECcCN317BT9qdRrAHRPIMRD0MHxYGVkvOe5CkA_oPZZDTtEYvTR86_yKMqpao5JM8SXJwMLFQVtpT2kKGBjfbQFxHA-lsMDcVePxfBLPbei_mOnTXTG5xMqay4T03xV5COxHdZaR3B0ZrQUup-16uwwpKVAxDGOjGWRpS-jMw4poAb3cxN2_AD4qvpNMlQ_gA5Gys7fABZwXWnO9QDyxkTKJd2xZh4Hy8Uju7UuXAH2zsivXKNsTTwB_S3QyzZ3jpveKRjYGFCZw="
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 7991
+                    }
+                  ],
+                  "cached_content_token_count": 7991,
+                  "candidates_token_count": 20,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 20
+                    }
+                  ],
+                  "prompt_token_count": 23554,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 23554
+                    }
+                  ],
+                  "thoughts_token_count": 298,
+                  "total_token_count": 23872,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              },
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_13396961325561639368",
+                        "name": "registra_pesata",
+                        "response": {
+                          "status": "error",
+                          "message": "Valore peso (500 kg) fuori intervallo plausibile."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "tracker_agent",
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 19965
+                    }
+                  ],
+                  "cached_content_token_count": 19965,
+                  "candidates_token_count": 71,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 71
+                    }
+                  ],
+                  "prompt_token_count": 23894,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 23894
+                    }
+                  ],
+                  "thoughts_token_count": 61,
+                  "total_token_count": 24026,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              }
+            ]
+          },
+          "creation_timestamp": 1796923003.081919
+        },
+        {
+          "invocation_id": "e-0606b4fb-83ed-4a7a-aa48-217ce92cfb94",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Analizza l'andamento del mio peso e il carico degli ultimi allenamenti e proponimi le prossime due sessioni."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Ecco l'analisi basata sui dati registrati nel database e sul tuo piano periodizzato:\n\n---\n\n### 1. Analisi del Peso Corporeo\n* **Dato attuale:** **95,8 kg** (registrato il 10/12/2026).\n* **Trend:** Abbiamo al momento un unico punto di misurazione, che funge da **baseline di partenza** per il piano a deficit calorico (-500 kcal/die, con target di perdita media stimata di ~0,45–0,5 kg/settimana).\n* **Indicazione pratica:** Per calcolare un trend attendibile e depurato da fluttuazioni idriche, effettua la prossima pesata a digiuno **domenica 13/12 o lunedì 14/12 mattina**.\n\n---\n\n### 2. Valutazione Carico Recente\n* **Oggi (10/12):** Bici indoor / Rulli — **45 min | 420 kcal**.\n  * Intensità moderata/costante (stimata ~160 W), ideale per stimolare la capacità aerobica senza generare eccessivo danno muscolare.\n* **Contesto settimanale:** Venivi dal volume elevato di martedì 08/12 (5h di lavoro boschivo/legna in salita), seguito da un mercoledì di scarico.\n* **Domani (Venerdì 11/12):** Giornata di riposo pianificata + pasto libero serale. La scelta migliore è non inserire sessioni tassanti per consentire il pieno recupero neuromuscolare e fare supercompensazione glicogenica.\n\n---\n\n### 3. Proposta per le Prossime Due Sessioni\n\nCoerentemente con il calendario e per garantire varietà di stimolo (aerobico outdoor + forza/core), ecco le prossime due sessioni raccomandate:\n\n#### 🟢 Sessione 1: Sabato 12 Dicembre — **Hiking / Camminata in salita**\n* **Tipologia:** Lavoro aerobico outdoor a basso impatto articolare.\n* **Durata:** **120 – 150 minuti** (2h – 2h30).\n* **Intensità:** Zona 2 (65–75% FC max), passo regolare e costante. Se affronti sentiero, punta a un dislivello moderato (+350–500 m D+).\n* **Dispendio stimato:** ~650–750 kcal.\n* **Note nutrizionali/idriche:** Porta 1 litro d'acqua + spuntino al sacco come da piano (frutta secca 30 g o mela) verso metà percorso.\n\n*(Domenica 13 e Lunedì 14: riposo/camminata leggera di recupero).*\n\n#### 🏋️ Sessione 2: Martedì 15 Dicembre — **Pesi Full Body & Core**\n* **Tipologia:** Lavoro contro resistenze per preservare la massa magra durante il deficit calorico.\n* **Durata:** **50 – 55 minuti**.\n* **Intensità:** RPE 7–8 (lascia 2 ripetizioni di riserva per serie), recupero 90\" tra le serie.\n* **Struttura proposta:**\n  1. **Goblet Squat (o Box Squat con manubrio/kettlebell):** 4 serie × 10–12 rip.\n  2. **Spinte manubri su panca piana/inclinata:** 4 serie × 10 rip.\n  3. **Rematore singolo con manubrio:** 4 serie × 10 rip. per lato.\n  4. **Affondi posteriori a corpo libero:** 3 serie × 10 rip. per gamba.\n  5. **Core Circuit (3 giri):** Plank isometrico (45\") + Bird-Dog controllato (10 per lato) + Hollow hold (30\").\n* **Dispendio stimato:** ~260–300 kcal.",
+                "thought_signature": "AY89a1_H7LtqSw-NA9T-nof8AZMMQXcbszCmkaftu3Z_H-yY9hymfB5w9xKtjeB7K8AXO5jyD-DEK_rpPZkpcF6Myckg1TDJSx94DJ6b5fkFZuxjMnrInFl2TV9ixA7IbjacFoMnhJv9-hxlk-OsZ45o5kgHSkv_d4sXfMbVY1sTaziUkbOjDSS_fP6HJtH45PtTcM2D98nJEJfwlc6dE0ahMcFw6DaXWjbzMxP4IuIH1o4s1u1Hbc9fzH0Y8Fd-e4wdhqW8FfuG76nT8ZqYcUhfl6LWpVamKM6Tf0gpIfSCslMz_fWr_oIkM8TFLaV4pyrnlEKWTRRrDeSlmxPUrJIEsj6ZsVGluv36T7cvko1ksxTtdjfJPclA8KbDRpQQBTA3yTKCd0lFeShdSZzoEzqy7mstFypjglgZ4RHDFaweITRuxxSJaIiVbaJMkYCNBDMUVFLTEUlyLhIWbmhvsM6AVrK00YvM-14AFSisNcSfcpkIwrxoeZQABv-TCwc7-Itfk7IJxfufj3F_Ws2Lx3bNxJQEImQ01ZSnHS1MqWc6PWNMLzd-aTsDT6OSViHzRoJ-1Gefl1cGlgfMeFbn530cts8TR01X8pxkTDJx5hg2CNT01bITpKGjFqzrfumNKlcOLI87wZAyFtvsxM0_yJ7996-uqkHt7j7EwzjIaKoSV__WanCiDRk1gRI1Tb9oqg7F6wwBsTD5PMuHABKv_sVVePXU-nRxEyUoHfsFvHXWT5U0umCfXIAcrS7KCNwJDJUGMHWOPA8RAdbp9tTLRPnU3na5SN42BheOkHAEm5qBTF68ze51MWuV_7cNNXo2SYvnr3g5FSqX7SYEFBZXCl--7ngX5Le81NRaBz5hZKsf4tzuVRLd7MzvfB9oLo-loY0LLwd7n5tZK8xSzvhmIvvxQxtRH9gXaliB8YeCgZqoNLoslMukEuQ7Ta7fgyA25RTQf4pAZhRaRQdloP-CmGa7dy3n7mvPiFrRnT3zhG8lSfhSeSoeGXal2qWqgQt8dOQXR7pJtIPaXRmefCoGd273iUmhHjwipiAfmwDY59ERGpGV6uTIlSy0ARN4TOp7SRJ4esDlNWy2Ft1UyT_I1aWA4A4E1lng9ocUFCeY2UUDlLzmltiqWAQHk4vgbcJMkw3nYRTneV0GD6CW-JUtnbsix7bcEhgqR9aifCqSP32jrDWVH3h8SffP4f4pedjBe2mJAo9UgCDU6Z7pDlE_F8dr-sAAcKOkVmSV7NavuXnp4GKJFqT0KJ78_WC_E_LlhJNNWGv2ydfBBdID44t8g0q0nCBBTpW2jsZjoPbNaeANnjPJP-YkfNUuqI-RUlRPy2EbykOVRZ1Wlm1ZBC_BhQMTy1QFFC55lwqPsvNB65_7rnngs-Re3m1hKVUBsU8roztlKu_dCwOlHTSSvHIXyESbxClhiqS1h_GiMCDAsqMHqWBxDWd_5RMG1l0qeP-uot89oUz3K-Fe4POOgxp86WIQ0ug4OvUJwmL-zDmq3AIPkgTWhPMFIOrxuwpJQP_g8mkXoK_9wzb4jPWrr6HH1kT5ll7Ll7EcvfegbEeZsht27mSXBIxye0tMy8mZqfhvUamydSyRev3zWViOarAtWVUy1RKEWPMLqhYhyCdHOUmVivcE_CyzEYli6Qdt4jYR6vM-iDgQ_HmPtDTv97tWg5ntE9mLnUf1K-IFXAv7l5Kw_n7Z4Hu8c_k1FxS8voFmSz0-gTBlrz8P02Cvkjnbc3hGgp3CcniMCyOGjrRxXdOYuV5g8dOg_Hqo8VhJ-Xs_saLUCq7PqSRPa868iMgPAiWGNmL1QVCjU61C8_MGMoCDpiCwO_XUgj-d0Emh_CNh_CgWD3rwPtvM4vqqTDw0iYtgyXdCEHgPBk_4HGBFvHPw_6spIrCp2uy-Oy08QxwS0uyNOWtzSeSbXGWJAncjy6sSz8DCCdeE6mrOZtxw_Nq4HrsigaAlQO6oWVCP-lXbAldUdM1IStkpHOfsAVp1qgetzEgaYpwGT1qF4wIxvw4tbZXQaHCENQXKw9GSGLeEPnenV0bQH5sbQtBYm_YOUWdGk1cbeQzg8yWzTef6a7UGbA7PXNasu74pSGHBhOXwbb4QdrK8oKBgHNH1ME1y4XiIg2Nfb9qKyhBXlu5tfETc0Aokhew2dP5-794q1cA6bD9tOJOxEfn1PocFY1Ac4L4ikXNlrvkYQpGhSHOz0SAZ37HTS1rnhmfX5NtOurhZQkB1Y6CNGpDQ-EIAzIds0bpNSSSAeFsJ8mPEQ9hyf4VNZnBaxVmX2UHF-OuQrxIdkMD1_GkrqKAQCcX_CAfG9ErqASaOGvuSGaVPAreKBgHYH8jFJ_QyDnvMXUbD8lJZp_FYB7VHlJo8_TCPqFe_6mpzzqkVuLiiC1KdDe_iLX5gLAjjsy2Yv-XXjBKhOQjuVyobI-Y-JKwkGfeJpGHzx5QcLbP5hzDYBlj6m_G4w_e_rkD8iXvWmFb3C0Qu0-xxS_cyCa8SBmYtgYYM9kxvRFRrQZAeI4zac8o2RQT-vQkMvhXEI-dc-WcBavdmVVUGgKHajjaZNMFi9LICaxoQHhPeFEFFhswLEkUudIqKdmX5nfX1kI_Q2QQMwu0JS1yLYDFhZ8sIqRz-396nPP75lcZAm-yKy54DiVwiuafO19lJ24BPOhjLSMpy0yzQ8oHJYXZ0q9n8G7HY2UFHb5ekxF4dcmnKB3Q0ZDw40_cBoQ0Nh_nYZVxAhANrtX3NNuYmy7kRD_QLbXSLkripn61vA3X4I5c7gbmxzgXGA_SL8MTh9LXmwZ-QtuGw6yaYMq6NGPvJnvIbvjss9wsIUnlXp47vONXvFJBZk5GnuppuB_94egGPu6nh_gClKxqV36Q2pWTMM7oQXDmni-xMkO222BuVsRNfUXINk3hvuya8eGMyDescBDOdm6N0eKS0gZghGSpQ8jQaX1LLBt6vkLccFIjbBjMGSiH3ttSPueMQvxBShECy4DxWvr5YaQR9VnNLeqYmcUtcBwWA1ReXo1Zz09_xHGUUO9MA6vmt_kUFXduKfx598rxZLwsEp0VMs-DZtQ6sP4-LA6eaax63W-jVmixme-3ARJffhyiKUgVyZlM26tv3t-1_3BQH3Gpb5BjDnK8BqQ92KYQzvGGIjNv2MYDivnRz5VP0RL5JoRaBdQC7GNTZHPUAI-1ww0pdMMjXPMC81wrCyFWha6mS1Fxqbhj5IcWyDVdJ0QAbruTjPtDQvwPmzeC_k8qZUN0zcgyf8bKawJkOIM2uOwEPlQAXlhHZogZVYcAPwHgMAKIDKjnQfnI71n1tcMJfbv1PxLbyroo9ebWKz15YqO_RBDYBatJk0ptDDZLGURB2r1WSiW-FRo34uebXZ8zSzYaJVoe6GdsJc8gkySvMA-8w-yLxHnakZYFwxmJyDHJi4sM-4C7auaFNO9beU2uz0489lZTeRJJALIYNbScKROchHs22UMbQRi_TTmbrn7pK2GLgkRXUJW6--Nss-3lEKGqcCvjeKufy_jsqCtr-VIgZW1xwpaRZ7cCUiSRl1kdEzgTdPc83TnQNWyzqo2pujHc72obgxJY4BCjMyrfxnusE-c2FqYQhOXxXlqL0YirG49kbZkawa2E-tPyaGaCLjlBOk3EVGYhln-FodStyzH3ZXAo9rgzHDrHlBb-NP2YyEkdu1W3k5IbrGiKZ8QYxUPrcvK5GH_VfSWTF3K08EmZ9pEtpK6clFtyuDN0HT-lTymYjvL5U2rZkoguijwSBkcPI4CsbhNDClDG1TQOBw-t1WrxTij__B-UCbzgL5dv0Clubgm3bZ9VHgR8kUJQYYtVFNFwXly8kI7NusyBByDyiBhF3KtIAbqquSSs64pXUi3DkRUdCLnoRe_xv9qMEtSqZMVj9z0Khn3J--lr8pXhwU0q2HyYIMq5DAwyIsp_PY1ixkl4b_k9sNhVj8S4SY4ViejiRUI4ZCXJlK3OQHMFi1N8ZZHVGh-hJjzT2hHVe3L0rNT-rGh4xJk5SPGu-Njzf4R9KJIciwCqbSu-MXYS9vE58VEan4NMr1p1i--KAvyAkY_3cjRR9JIe2y8WNkuFPILPQ-D-pmSd03Mk7gsgoFtsd8u47nC3GJ37LrEfZjtnU4LfvxtxZRGq3Y7T_iNlJwJZgMd5lPjIqdPO9VhgzikcrD4KFNw=="
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_7554949101799806212",
+                        "args": {
+                          "agent_name": "coach_agent"
+                        },
+                        "name": "transfer_to_agent"
+                      },
+                      "thought_signature": "AY89a18Nw3lFnjU9-OdkkMk6ptXl1MTawG8BTXTVtUBWsCY9FuQALSNJrDIIOYtPW7WGA6PdWbbNbtFxbfeE0rzv4WQc7zJ80BBMWjjoI1XK0RLpKv8V0FGd-m4hDbu-pXsqd0SWtRasLCAR36thZCM156xZJPsB1Zp6FQzo1xBJwrl8TctSoa3-RFbnUM-GIooM2HqmtsiUMGklXYZ9XKCOL-pqJe2i6BY7rI6bPjQ9pP3MGcAOfvxRBGpKF0PClLjVHZHlGsnjjTewKLM5sWLFbUH5euPU2mxZ8VvluoMz0TJYC2wsvBBD7VXBr5cdZpDqFuIpyHFtY07jS2vOsryh0p2R4ecN2Bnp4xrk20y0hZpjYNi8zWH4gMqvN8JtqGREeqWRSfeOw-ohuBwrmh0bmmP7kl8INEZvZyJHcCeCAiD2lceSgZ4ua4k0tRLEkxxyngthyg7kM6isru1OxQM4rObOHSqr2Bq2GIbGO3GUJygjdm0jRfmO3dNAvoKfcXsnaupGyUiuzfsKXgqNDBYS_522uz-BXnni17vLWUMmb5e4ZFysPSmnxkz6MVoRQ_8qvbDeRQ_94Cz-5sQFUlW0vqMQ1QWSso1SKdEZgBt7r89oxg5o1kWVyLRbX6p1GZSoCF4JCWeJ_0pIarjs-10NIp4HnXL3hGL_zcLB0PndcodXcSN936jQpI5WsQXhJwXCRilm58BgyVaCtboynDgITPa8M8YUCN69buj_QFueLZhbD98vBH6DLtYl_2XBp0O5ENEZGv3CF0bmouFaiRhN9EggxgNdO94YAap80W26ptzOrcsX2Fdqg3dNaIIbDpTJ8pzDiSMF_F2msiDOunCX3sOdOvIoPQodZ_oDLV8zv3uJovEK99CsZ5COpn5H7Hv0tWl4m328tLqXT894dxh3fis5049FpcWKceILtM4xfSLPtLuG_b_Cmb_2M-VUNxBsBvkPn4NFIN12PLNXjKSBKsX3njPGZvgfiW5uRLMvGzVq8RJmTV8kZ_3v566wY4NevSgHWckhKRIdn2KIYpARUlQqyTttVcf2ACcdNBi6CW39BxDI8b_LWXghfPJLIChYsGnT44y2czLbqILmR986ZNcWzA4Q-XxaZOXMvw76zTlnXqCeAcrWE_aRSy49FYH3ogS8cOwcuJr4qbIy-XSv4qMH8HNsjmnOsg85yNxDv1oPILWQ6RYJ7y7b4YCSiZEYhBxna8qyfuoymC7nABIsTocwsgBWf_GW05PZB6R2Q0unPKvm63xHRyinWau0WPQS9kd9K2QUZzhzlQ=="
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 19957
+                    }
+                  ],
+                  "cached_content_token_count": 19957,
+                  "candidates_token_count": 22,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 22
+                    }
+                  ],
+                  "prompt_token_count": 24052,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 24052
+                    }
+                  ],
+                  "thoughts_token_count": 194,
+                  "total_token_count": 24268,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              },
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_7554949101799806212",
+                        "name": "transfer_to_agent",
+                        "response": {
+                          "result": null
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "coach_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_6916375052116187397",
+                        "args": {
+                          "limite": 10
+                        },
+                        "name": "leggi_storico_pesate"
+                      },
+                      "thought_signature": "AY89a18BCRiKbMLfdK1FsIDpVbJiIIE6ITsO-TIdZZMBmvJ4oTGSyh9kAgEbuq6se4toFA52cLTMS78FhnEVb0qli7iNx5_PP00YsIajox_D7MZrAH43e2pSznyaf4tcgR6V_Byda4Cq6CU7SQJ4OMc8XM6_nbbzYY64HctlCkWd_AnDb3EjNCX-fOm7n6p2XuDVhPwfTSbJfWHZJGVRNXo0miD6YvFvuyM-bCvYFaDzsWbg32XgFOhXdOhzuJKImEaf6rbOfmlwV3klL_NFXn2YNgB_QpCIqssSIgDtX-Y49fHLmb1RzLO4oU0fZ-ei8M-jyXUV-yZF89rWzHJiprsHbIbNy79x68cGp7TX3bPe3UJojPYW3BEo0_Fv-z5o0ouSduRHsR7bUTxq-XOCnLK2m1BN7EWuXNRYxdcsl5VhF3mM290cU0EQaCKo7zJR29GnnvfoyJHwaRFq_nY3BNLyeSeSRxU1WVcA89RmyeiWOkMF0kEN9DR4yKqqxtQs4ISsTTsT2_RwrOhaEgipv5hqdvuF_ddWeBgx_MH9Y-Ga74aBxuHaqnVWg82a5gBdU9oGV23it5ldB7kwYt7Ou6tCb-mpoRWAuKNSjDuXMuDTzVpuFuM6dfYFuSJ-Yr5elXyqMo1CYAvoc2Qs50GT0r2oa86QbKLHsYLuHyiI6U37VZnW8JGVq7rbqwCprbnth9EcTStYUXWsqCiYroqVw_SBjRCtwZIa3hklsVMpYFP-_MRyRNT095n31P-5OyqWFfaZbHzm_42kv83z7u_KhMkrOsqPedOJ4lUtNVduzg5oOTmMGXjvWwboW7HzdvJhM2Z__CkgEg1gUib1E2k_Omi5LdPie1rTcvqTEAEi3SxlpdS-Ug6pmpjUDNc0_HApjp_p8Hnk8PBgc8qXWlRjjSyqMQ34MmH4rf8_cctU_B8M0osJd8_cMuguUmq3_r3D8CqA42tpoik7VvdlJa3OgszOmkS1SK7w0bnt5R6NvdvbRVPwQOHEM2a1otgAmNjeiPge-V_Ih35JHCMr6mTkUJO7LFui"
+                    },
+                    {
+                      "function_call": {
+                        "id": "call_6916375052116189084",
+                        "args": {
+                          "limite": 10
+                        },
+                        "name": "leggi_storico_allenamenti"
+                      }
+                    },
+                    {
+                      "function_call": {
+                        "id": "call_6916375052116186675",
+                        "args": {},
+                        "name": "leggi_dieta"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "candidates_token_count": 54,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 54
+                    }
+                  ],
+                  "prompt_token_count": 25032,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 25032
+                    }
+                  ],
+                  "thoughts_token_count": 179,
+                  "total_token_count": 25265,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              },
+              {
+                "author": "coach_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_6916375052116187397",
+                        "name": "leggi_storico_pesate",
+                        "response": {
+                          "status": "success",
+                          "count": 1,
+                          "pesate": [
+                            {
+                              "peso_kg": 95.8,
+                              "data": "2026-12-10",
+                              "note": "test",
+                              "id": "BWnM1J3Lysa09EGE5KFb"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "function_response": {
+                        "id": "call_6916375052116189084",
+                        "name": "leggi_storico_allenamenti",
+                        "response": {
+                          "status": "success",
+                          "count": 1,
+                          "allenamenti": [
+                            {
+                              "tipo": "bici indoor",
+                              "data": "2026-12-10",
+                              "calorie_stimate": 420,
+                              "note": "Primo allenamento su app",
+                              "durata_min": 45,
+                              "id": "t1EYdoBAySEaOlf7ym4E"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "function_response": {
+                        "id": "call_6916375052116186675",
+                        "name": "leggi_dieta",
+                        "response": {
+                          "status": "success",
+                          "file": "dieta.md",
+                          "contenuto": "# Piano Alimentare & Allenamento — Deficit Medio 500 kcal/die\n**Periodo:** 8 Dicembre 2026 – 10 Gennaio 2027 (34 giorni / 5 settimane)  \n**Target calorico medio:** ~2.215 kcal/die | **Target proteico medio:** ~167 g/die | **Sessioni previste:** 14\n\n---\n\n## 1. Riepilogo KPI e Struttura del Piano\n\n| Indicatore | Valore Target | Note |\n| :--- | :--- | :--- |\n| **Deficit Calorico Medio** | `-500 kcal / die` | Perdita stimata ~0,45–0,5 kg/settimana |\n| **Calorie Medie Previste** | `2.215 kcal / die` | ~1.900–1.950 kcal nei giorni di riposo; ~2.250–2.350 kcal nei giorni di allenamento |\n| **Proteine Medie Target** | `167 g / die` | ~1,6–1,8 g/kg di peso corporeo per preservare la massa magra |\n| **Sessioni di Allenamento** | `14 sessioni` | 2–3 volte a settimana (Rulli/Bici, Hiking, Pesi) |\n| **Pasto Libero Settimanale** | `1 a settimana (Venerdì)` | Pizza casalinga a lunga lievitazione o cena libera bilanciata |\n\n---\n\n## 2. Calendario Giornaliero (8 Dicembre 2026 – 10 Gennaio 2027)\n\n### Settimana 1 (8 – 13 Dicembre 2026)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\\n| **08/12** | Mar | **Festivo / Lavoro Bosco** (5h legna in salita) *(aggiornato)* | ~2.150 | 145 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), mirtilli | Frutto fresco + 15 g mandorle | Polenta, ossobuco di vitello, piccolo pezzo pecorino sardo, verze crude fini *(2 birre)* | Uova cotte con filo d'olio e sottiletta senza lattosio, pane ai semi di lino tostato, 1/3 finocchio crudo, alghe wakame, 2 tisane arancia e cannella |\n| **09/12** | Mer | **Riposo Attivo** (Stretching e mobilità 15') | 1.950 | 162 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), 1 kiwi | 1 mela + 20 g noci | Pasta integrale (80 g) con pomodoro fresco e basilico, petto di pollo ai ferri (180 g), zucchine grigliate | Filetto di merluzzo al forno (220 g) con pomodorini e olive, patate lesse (200 g), bietole al vapore |\n| **10/12** | Gio | **Allenamento: Rulli** (43' @ 160–170 W, ~445 kcal) *(aggiornato)* | ~1.980 | 165 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), frutti di bosco | Banana (pre-rulli) | Polpette di pesce alla calabra, pezzetto di pane, broccolo al vapore *(1 birra)* | Fesa di tacchino ai ferri (190 g), farro (85 g), verze stufate in padella |\n| **11/12** | Ven | **Riposo + Pasto Libero** | 2.300 | 155 | Yogurt greco 0% senza lattosio (200 g), 2 fette biscottate integrali, marmellata senza zuccheri | 150 g fiocchi di latte senza lattosio + 1 pera | Omelette (1 uovo + 150 g albume) con spinaci, 50 g pane integrale tostato, pomodorini e rucola | **Pasto Libero:** Pizza fatta in casa a lunga lievitazione con mozzarella senza lattosio, verdure grigliate e crudo sgrassato |\n| **12/12** | Sab | **Allenamento: Hiking / Camminata in salita** (2–3h) | 2.350 | 175 | 3 uova strapazzate (o 2 uova + 100 g albume), 2 fette pane integrale tostato, 1 spremuta d'arancia | Barretta proteica / frutta secca mista (30 g) + 1 mela (durante hiking) | Riso basmati (90 g) con straccetti di pollo (180 g), curcuma e zucchine | Orata al cartoccio (220 g), finocchi al forno, 2 fette pane di segale |\n| **13/12** | Dom | **Riposo** | 1.920 | 160 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), fragole o kiwi | 1 yogurt magro senza lattosio + 15 g mandorle | Tagliatelle integrali (80 g) al ragù magro di vitello (150 g), insalata mista | Bresaola (100 g) con rucola e scaglie di Grana (20 g, naturalmente privo di lattosio), 180 g patate al forno, spinaci |\n\n---\n\n### Settimana 2 (14 – 20 Dicembre 2026)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **14/12** | Lun | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), 10 g cioccolato fondente 85% | 1 arancia + 20 g noci | Farro (80 g) con salmone affumicato (100 g) e zucchine, insalata verde | Petto di pollo alla piastra (200 g), melanzane grigliate, 1 fetta pane integrale (50 g) |\n| **15/12** | Mar | **Allenamento: Pesi Full Body / Core** (50–60') | 2.260 | 178 | Pancakes proteici (150 g albume, 40 g farina d'avena, 1/2 banana) | 150 g yogurt greco senza lattosio + 1 mela (post-wo) | Riso integrale (90 g) con macinato magro di tacchino (180 g) e piselli (60 g) | Filetto di branzino (220 g), patate dolci al forno (220 g), fagiolini al vapore |\n| **16/12** | Mer | **Riposo Attivo** | 1.930 | 160 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), mirtilli | 15 g mandorle + 1 kiwi | Pasta di legumi o integrale (80 g) con sgombro al naturale (140 g), pomodorini e capperi | Omelette (2 uova + 100 g albume) con spinaci, 2 fette pane tostato ai semi |\n| **17/12** | Gio | **Allenamento: Rulli / Bici** (60' Zona 2–3) | 2.280 | 172 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (45 g), miele (1 cucchiaino) | 1 banana + 150 g fiocchi di latte senza lattosio | Quinoa o cous cous integrale (90 g) con petto di pollo (180 g) e peperoni | Merluzzo in umido con olive e pomodorini (220 g), 2 fette pane integrale, bietole |\n| **18/12** | Ven | **Riposo + Pasto Libero** | 2.300 | 155 | Yogurt greco 0% senza lattosio (200 g), 3 gallette di riso, marmellata senza zuccheri | 1 pera + 15 g noci | Roast-beef all'inglese (180 g), insalata di finocchi e arance, 50 g pane integrale | **Pasto Libero:** Pizza fatta in casa a lunga lievitazione (mozzarella senza lattosio) oppure cena fuori con moderazione |\n| **19/12** | Sab | **Allenamento: Hiking o Bici Outdoor** (2h+) | 2.350 | 175 | 2 uova all'occhio di bue, 60 g prosciutto crudo sgrassato, 2 fette pane integrale tostato | Frutta secca (30 g) + 1 mela / barretta | Pasta integrale (95 g) con ragù di tacchino (180 g) e funghi, carote julienne | Salmone fresco alla piastra (180 g), patate lesse (200 g), zucchine trifolate |\n| **20/12** | Dom | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 kiwi | 1 yogurt magro senza lattosio + 15 g mandorle | Risotto (80 g riso Carnaroli) allo zafferano e gamberetti (180 g), insalata mista | Tagliata di pollo (200 g) con rucola e pomodorini, finocchi cotti al vapore |\n\n---\n\n### Settimana 3 (21 – 27 Dicembre 2026 — Settimana di Natale)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **21/12** | Lun | **Riposo** | 1.900 | 164 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), frutti di bosco | 1 mela + 15 g noci | Orzo perlato (80 g) con tonno al naturale (160 g) e zucchine | Petto di tacchino alla piastra (200 g), spinaci saltati, 1 fetta pane integrale (50 g) |\n| **22/12** | Mar | **Allenamento: Pesi Full Body / Core** (50–60') | 2.260 | 178 | Pancakes proteici (150 g albume, 40 g farina d'avena, cannella) | 150 g yogurt greco senza lattosio + 1 banana | Riso basmati (90 g) con petto di pollo al curry leggero (180 g), broccolo al vapore | Filetto di trota o orata (220 g), patate al forno (220 g), insalata verde |\n| **23/12** | Mer | **Allenamento: Rulli / Bici** (60' Zona 2–3) | 2.250 | 172 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 arancia | 150 g fiocchi di latte senza lattosio + 2 gallette | Pasta integrale (90 g) con sgombro (140 g) e pomodorini, finocchi crudi | Bresaola (110 g), scaglie di Grana (20 g), 2 fette pane integrale, bietole al vapore |\n| **24/12** | Gio | **Vigilia di Natale** *(Camminata 45–60')* | ~2.350 | 155 | Yogurt greco 0% senza lattosio (200 g), 1 kiwi, 15 g mandorle | 1 mela (mattina) | Leggero pre-cena: Petto di pollo (160 g) e verdure grigliate | **Cena della Vigilia:** Antipasti di mare magri, primo di pesce (porzione normale), secondo di pesce al forno; 1 calice di vino e 1 fetta piccola di panettone/pandoro |\n| **25/12** | Ven | **Natale** *(Passeggiata digestiva 45')* | ~2.600 | 150 | Yogurt greco 0% senza lattosio (150 g) + caffè/tè | Nessuno (gestione appetito) | **Pranzo di Natale:** Goditi le portate tradizionali con porzioni moderate, privilegiando i secondi di carne/pesce e verdure; 1–2 calici di vino + 1 fetta panettone | **Cena leggera di recupero:** Brodo vegetale o vellutata di verdure + 150 g petto di tacchino o 2 uova sode + finocchi |\n| **26/12** | Sab | **Santo Stefano / Hiking** (2h in montagna) | 2.250 | 170 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), mirtilli | 1 arancia + 20 g noci | Riso integrale (80 g) con polpo o seppie in umido (200 g), insalata mista | Filetto di merluzzo (220 g), zucchine grigliate, 2 fette pane di segale |\n| **27/12** | Dom | **Riposo** | 1.900 | 162 | Yogurt greco 0% senza lattosio (200 g), granola (35 g), 1 kiwi | 1 yogurt magro senza lattosio + 15 g mandorle | Pasta integrale (80 g) al pomodoro e ricotta senza lattosio (60 g), petto di pollo (150 g), spinaci | Omelette (2 uova + 100 g albume) con zucchine, 1 fetta pane integrale (50 g) |\n\n---\n\n### Settimana 4 (28 Dicembre 2026 – 3 Gennaio 2027 — Capodanno)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **28/12** | Lun | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), frutti di bosco | 1 mela + 15 g mandorle | Farro (80 g) con ceci (70 g cotti) e gamberetti (150 g), rucola | Tagliata di manzo magra (180 g), bietole al vapore, 1 fetta pane integrale (50 g) |\n| **29/12** | Mar | **Allenamento: Pesi Full Body / Core** (50–60') | 2.260 | 178 | 2 uova strapazzate + 100 g albume, 2 fette pane integrale tostato, 1 spremuta | 150 g yogurt greco senza lattosio + 1 banana | Riso basmati (90 g) con petto di pollo (180 g) e zucchine | Filetto di orata (220 g), patate lesse (200 g), finocchi al vapore |\n| **30/12** | Mer | **Allenamento: Rulli / Bici** (60' Zona 2–3) | 2.250 | 172 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 kiwi | 150 g fiocchi di latte senza lattosio + 1 pera | Pasta integrale (90 g) con tonno al naturale (160 g) e olive, insalata mista | Fesa di tacchino alla piastra (200 g), carote e fagiolini al vapore, 2 fette pane integrale |\n| **31/12** | Gio | **San Silvestro** *(Camminata / Rulli 45')* | ~2.450 | 155 | Yogurt greco 0% senza lattosio (200 g), 1 arancia, 15 g noci | 1 mela | Leggero pre-cenone: Merluzzo o pollo (180 g) con verdure cotte | **Cenone di Capodanno:** Porzioni equilibrate di antipasti, primo e secondo; cotechino e lenticchie (porzione contenuta), brindisi e 1 fetta di dolce |\n| **01/01** | Ven | **Capodanno** *(Passeggiata 60')* | ~2.150 | 155 | Yogurt greco 0% senza lattosio (200 g) + tisana drenante | 1 kiwi | **Pranzo di Capodanno:** Secondo di carne o pesce magro con contorni di verdure; eventuale piccolo primo (70 g) | **Cena di recupero:** Vellutata di zucchine e finocchi + 180 g petto di pollo ai ferri + 1 fetta pane tostato |\n| **02/01** | Sab | **Allenamento: Hiking / Camminata** (2h+) | 2.350 | 175 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (45 g), mirtilli | Frutta secca (30 g) + 1 mela | Riso integrale (90 g) con salmone fresco (160 g) e spinaci | Bresaola (100 g), scaglie di Grana (20 g), patate al forno (200 g), insalata |\n| **03/01** | Dom | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 arancia | 1 yogurt magro senza lattosio + 15 g mandorle | Pasta integrale (80 g) con ragù magro di tacchino (160 g), zucchine grigliate | Filetto di branzino (220 g), bietole al vapore, 1 fetta pane integrale (50 g) |\n\n---\n\n### Settimana 5 (4 – 10 Gennaio 2027 — Epifania & Chiusura Ciclo)\n\n| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini (Mattina / Pom.) | Pranzo | Cena |\n| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n| **04/01** | Lun | **Riposo** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (40 g), 1 kiwi | 1 mela + 15 g noci | Quinoa o farro (80 g) con sgombro al naturale (140 g) e pomodorini, rucola | Petto di pollo ai ferri (200 g), finocchi stufati, 1 fetta pane integrale (50 g) |\n| **05/01** | Mar | **Allenamento: Pesi Full Body / Core** (50–60') | 2.260 | 178 | Pancakes proteici (150 g albume, 40 g farina d'avena, frutti di bosco) | 150 g yogurt greco senza lattosio + 1 banana | Riso basmati (90 g) con macinato magro di vitello (180 g) e peperoni | Merluzzo al forno (220 g), patate lesse (200 g), spinaci al limone |\n| **06/01** | Mer | **Epifania** *(Passeggiata o Rulli 45')* | 2.050 | 160 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), 1 arancia | 15 g mandorle + 1 kiwi | Lasagne leggera o pasta al forno (porzione singola) + insalata mista | Fesa di tacchino (190 g), zucchine grigliate, 1 fetta pane integrale (50 g) |\n| **07/01** | Gio | **Allenamento: Rulli / Bici** (60' Zona 2–3) | 2.280 | 172 | Yogurt greco 0% senza lattosio (200 g), fiocchi d'avena (45 g), miele (1 cucchiaino) | 150 g fiocchi di latte senza lattosio + 1 pera | Pasta integrale (90 g) con pollo (180 g) e broccolo al vapore | Salmone alla piastra (170 g), bietole al vapore, 2 fette pane di segale |\n| **08/01** | Ven | **Riposo + Pasto Libero** | 2.300 | 155 | Yogurt greco 0% senza lattosio (200 g), 2 fette biscottate integrali, marmellata senza zuccheri | 1 mela + 15 g mandorle | Insalatona con tonno al naturale (160 g), uovo sodo (1), finocchi e 50 g pane integrale | **Pasto Libero:** Pizza fatta in casa a lunga lievitazione (mozzarella senza lattosio) |\n| **09/01** | Sab | **Allenamento: Hiking o Bici** (2h+) | 2.350 | 175 | 2 uova strapazzate + 100 g albume, 2 fette pane integrale tostato, 1 spremuta | Frutta secca (30 g) + 1 mela | Riso integrale (90 g) con straccetti di tacchino (180 g) e funghi | Orata al forno (220 g), patate al forno (200 g), insalata mista |\n| **10/01** | Dom | **Riposo & Verifica Peso/Misure** | 1.920 | 162 | Yogurt greco 0% senza lattosio (200 g), granola (40 g), mirtilli | 1 yogurt magro senza lattosio + 15 g noci | Tagliatelle integrali (80 g) con gamberetti e zucchine (180 g), insalata verde | Bresaola (100 g) con rucola e Grana (20 g), finocchi cotti, 1 fetta pane integrale (50 g) |\n\n---\n\n## 3. Regole Pratiche e Gestione\n\n* **Condimenti standard:** Considera **2–3 cucchiai totali al giorno di olio extravergine d'oliva** (circa 20–30 g) distribuiti tra pranzo e cena, oltre a spezie, erbe aromatiche, succo di limone, aceto di mele o balsamico a piacere.\n* **Senza Lattosio:** Tutti i latticini previsti (yogurt greco, fiocchi di latte, mozzarella, ricotta) sono in versione delattosata; i formaggi stagionati oltre 30 mesi (come il Grana Padano o Parmigiano Reggiano) sono naturalmente privi di lattosio.\n* **Idratazione e Gonfiore:** Bevi almeno **2–2,5 litri d'acqua** al giorno (aumentando di 500–750 ml nei giorni di rulli o lavoro intenso). La sera preferisci verdure cotte (zucchine, finocchi stufati, bietole, spinaci) rispetto a crucifere crude per evitare fermentazioni notturne.\n* **Gestione Feste e Imprevisti:** Nei giorni festivi (24–26 dicembre, 31 dicembre, 1 gennaio, 6 gennaio) non fare digiuni punitivi: mantieni la colazione proteica, consuma pasti leggeri e proteici nel pasto opposto a quello festivo e inserisci 45–60 minuti di camminata o pedalata leggera per favorire la sensibilità insulinica e il controllo del girovita."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "coach_agent",
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 24350
+                    }
+                  ],
+                  "cached_content_token_count": 24350,
+                  "candidates_token_count": 919,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 919
+                    }
+                  ],
+                  "prompt_token_count": 31521,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 31521
+                    }
+                  ],
+                  "thoughts_token_count": 1111,
+                  "total_token_count": 33551,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              }
+            ]
+          },
+          "creation_timestamp": 1796923044.2034078
+        },
+        {
+          "invocation_id": "e-8003179b-91cd-4adb-8fca-1a94e2f4ddd4",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Registra 40 minuti di pesi oggi con nota 'test' e poi dimmi come impostare il prossimo allenamento in base allo storico."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "L'allenamento con i pesi di 40 minuti è stato registrato con successo.\n\n---\n\n### 📊 Analisi del Carico Odierno e Storico\nCon l'aggiunta di questa sessione, il tuo quadro attuale registra:\n* **Peso attuale:** **95,8 kg** (baseline 10/12/2026).\n* **Volume complessivo di oggi (10/12):** **85 minuti totali**\n  1. *Bici indoor:* 45 min (~420 kcal)\n  2. *Pesi:* 40 min (dispendio stimato a 95,8 kg: ~200–220 kcal)\n* **Valutazione dell'affaticamento:** Aver abbinato lavoro cardiovascolare e contro resistenze nella stessa giornata crea un affaticamento neuromuscolare significativo, soprattutto a carico degli arti inferiori e del core (sommato anche al lavoro boschivo dell'8 dicembre).\n\n---\n\n### ⏸️ Domani (Venerdì 11 Dicembre): Riposo Obbligatorio\nDomani **nessun allenamento strutturato**.\n* **Attività:** Riposo passivo o al massimo 20–30' di camminata pianeggiante/stretching leggero.\n* **Nutrizione:** Riposo + pasto libero serale pianificato (~2.300 kcal totali), perfetto per ricaricare le scorte di glicogeno muscolare in vista del weekend.\n\n---\n\n### 🎯 Come Impostare il Prossimo Allenamento (Sabato 12 Dicembre)\n\nPer bilanciare il carico elevato di oggi ed evitare sovraccarichi tendinei/articolari su un peso di 95,8 kg, la sessione di sabato va calibrata così:\n\n#### **Attività: Hiking / Camminata in Salita (Outdoor)**\n* **Durata consigliata:** **100 – 120 minuti** (evita di spingerti alle 3 ore: mantieni il volume contenuto a 2h massime).\n* **Intensità:** **Zona 2 pura** (frequenza cardiaca al 65–72% della FC max; devi riuscire a parlare senza affanno).\n* **Dislivello target:** Massimo **+300 / 400 m D+** con pendenze costanti e non estreme.\n* **Cadenza/Passo:** Regolare, privilegiando falcata corta in salita per risparmiare ginocchia e lombari.\n* **Dispendio energetico target:** **~550 – 650 kcal**.\n\n*(Alternativa indoor se meteo avverso: 45–50 minuti di rulli in Zona 1/2 molto agile, <130–140 W medi e cadenza >85 rpm, per favorire il recupero attivo).*",
+                "thought_signature": "AY89a19ZQRglN6FE5MKgIEUrUGucONlyd768kx20t5isUxehlR4fkTGwfnR29Lxux4jf2jTERz2uYr-m0kLDNGtjK7rCYO3Z_EOe8s-NKoQJXrMbhlZaT2HlVF-IlqXKV9dR3gjqmxI_YRvyQNmbtKWY3OvcziYSXiyghlFliPHdBlnyzoutd4U2U5IFAXe1c0kW5u97kAYTYeFiy6XBPDh41yykNPOSSBLgUKCYHSSwW60Us9vH24_Ez3Gd7nP0gg91eU5czkEiR3-cFAMVbMHIuR5tFK1wPuNf_K3IweF6e8dk81Mte51BZHbl7yiq7F8oa3oXGoqxJoLPnmT44hJj_-pl4_bYIJzprzblqj67vCdj0iTCH8900wIEWqy11tCW9DkZbKIS3Y9N5tS14BOJDzL3N0n1Brgj0yIwnVTpALqOfHEVML7pK_3xc_tdfZ15BuetQbwwHGSLs4dC-P9QUASTzIUSSptm3KhJ3NiwpD_3X5jfdK0dy38yBIiuTCy9AmGsf-f5Nq76JkUmS6V7Am3_GWQG-ifmb_IXBgWeW-YIxcUbbOSvWgH58E9Apug8SQHc0kvzYSpv8wiIPTqxzpuBvrPhMj-BgOSQ8rDCmqIjIbYf6bhNiZszzWLcTModG827-2A2SZboU2M807kSQP_ZodBMT2qRpEpvVaMfdqhjQaT1cecvLykNGFtO7iLgyecd5nnkREXGO0TKjmdLb85_HbgWuREHdfnxBlaZ--9ZNSUBYnr8dr3kobDb790cL4FRrBUS2rYMS5_AgGaw4uaFGJdVGI3MjoBLglWruJyXvhRYCAO6cFIVHwAvYLLJcPLYVbVE-XbMhmE6HqBZSw1unf6387l-43Xr_3X3-ImWn3PE_no3So8GkojQYPagzbjq43-fsO_JskHRuDzOyjqUJtkI_kUv9rYu2iWJc8kfR3L1CXm7f__I2t2zHI1yKXvWEopUqC1W5W8-IPqkm3bX0wlw9NRqw_sNygYSG796eTRaCeyRNwm52wav7B6AYIL4gDG0tG6wqzANQvHwQ422RqYTvXMN9JD7JxKj9UeHYKfqOk-USWvl_gHQ0pld0-VQ7Wkz_iEZFu9dMS2skSVrX4cD4UCLlXTcaUXqWpLmzWED4PTFkI0hCD3DXqqYe5uVtns7ywnFBt3E5lcfqV7WUAcAdNj88QVBpDu3LyJvGqBAhyBhloaaFYK2LK6EyqPshSvMcVqP_PkfLwHQ1w5ivGpElYw3NQIqXTx6VmmR4l8veXNaH8RmxElHfs1ZHGp_Hzvehpo8d43tWxOJqX4v71gHEJVLYwAWCzvUDaaX8zZy63ck0Eo6B3Jvk3nRrDfPQJYf7AOKczRV0BdXcFaDwty-E0czjCFlW9wMLGrGW47BCh8avRiGc42GbdzixWQQasihc5hR5NngQwe5fWzJbbWV1tLzPUWD3VtnQYmuf5IftCjpSL2q_sgdEpqatprqHb3xwiDbzDX7nDAMi_c4s3591hcL9kBfik4vmFcUitI-tNAQh2poVnOk_EjupEwLGr-iZVUQU5KCque4N98ZVLyfYWaGUFgpcqPWRP_pA-bqdOXqzU-lN_WmWtCZearwBWZlEAPHDK06XiKQU7eCEadZY29C1QSizXmMFjUwlV3qJyrL2vEbSdRpIOVOHV2qIcclPoxf9s83KYg2RZCF-mRf9Ug1U-3I-tLpvd0Ln8TE929FtcSeHOzG7gQ9ZVDNzybyISImwspJCnDbUXGb5bKE8TF3XofM4eCBvJ7N20-jtUMd7UVClMH12bK7jYqdTCQkdnYhEFSFEtcHVXRq8LaRWN7zME5D_qJuVp6gBczraYKSe0gBTje1UoTxkyHoNNDAca7YZqstD4Xbq0Ewz5LaRcywgLI72gwNNd2eHr21QtY2X0KOQqe88e9EVksY_fN4Y7nIVWKjCmiXYoV_vyeOPW7i9o6LoOmoJYYQspifg4-zCn_weuzal_UNfW23NZiaxon9q4bIkX-JnupxPKcnNRVw2_fKVU3-xjSz3i5P1fD8m_njxIN_P082geY-a-owvqUgxPUuyCwYJ_hWRdEsSXuSif-UpR_zv-_i-UrFWT_frK6eku20pWHBBUUpjBfkWQOqgoUjJtyrkB8ohLDxVTNITEw0M9Z4xvGmuEsqjIOg_MgQ5AogVGSZvTd2ViSUPK0RSGChozVQcxOasqX-0h97Kof6QWrFKwE2uHN-vItNY2w4It2VekIZPtR0ltBwXaS-qNj1E9NQKHKSIM5bGISUpjSJ0w=="
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "coach_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_5398433340926745919",
+                        "args": {
+                          "agent_name": "tracker_agent"
+                        },
+                        "name": "transfer_to_agent"
+                      },
+                      "thought_signature": "AY89a18LYnwbp8DFZbGZVJG-SZ_8Y4ihw3_SrLhni8VAL3j_Y3KNVnneeCKUMAKBsYcFbjIoVm_OVtuOLDHFQkMDKBA94K7Bbll3LTtJuClkA-SkIA_R69dKq5p4AfbHQnMuZYZSj6eiRK_Cv5Ue97Cp9U_nO7beLz3pwjN6hIcuW14T_NN4ohbs26rsNUSUe8Yenqvoptoq5sA0sUSMNFkpQjMm19dUhjMvp7QoGy8_k-5U98w6xHGSXH2pSycd2Y5UJ_b2fLGDLDrhcTjo9ADk9dC1OvUso1kb87UzdmCiMRpzWH0DD8cK1rNAqv246QO0obRwBgqhk0-5I1HKmCSYLhldKzg5T8BmB57-zsZvveKIsgISgW3zExo2a1rzSMf03_57I4mF27sXh7WuzVrFWnLdbuIN4T2K8PA81w2uvCELxPMe2d7WpDM_uD4BS39ZJ6f3Nk7qMzbYZ6B62P_oOpgr53EMMgvN5z1b7MAoH6ePmYIOP48veNDAr2c2qUX7ls4Xj47MDHdJlWtbL0IGB9PfmtbpwAukgTB26grBEOw4Cmj1mfBIWDVeCmt245BaHqtwjzIVtUjzZE7JpOsyg0MEY_POXBxGyWgt51NU6CJtChvyWBp5S3Kog6ywg8CpqG4AuZjJMjZYkmwGP4kIAW4vKk7YIVM_VKfFWdtAKqzfvrmUev5_KSszl2zAWVTWNS7FSAkhmZtx19l9-tUt8c83imoajfZDoEixlS-dv3a5ls1CCvWqnmNh2EgHh5ZRzFa8F4XUXNEm9wmi-SDntYFvnLrSpytQyvcX1ebqBPR9L1KAnWmtQKVA6qyqp-65Kd2jS0WDjdci6npo2aL1Uy8smxbNAy-5WAt0d3sOHAExgcofrF6qcr2brEZ2ZTG9_6_6rJ4lInnMRmk3SOMn6YnT4s_Bo68gKnsqZp4FyV2OiUA6DVF3ClSNxW8N6xmUro0d1vA3KEVd8yl3xXpm5iJQdlcdi0QJRcWArBe2vCNo16ye0OVNaRRITh-eW_e9FHH75HKe9vANWa97QgWHcJkrFRjyyrdMJj1IyTm2vbqJKjdJmeShnlpQ4x5kELKwjaKie-7s0SMWuEoKO-fMWS8CFhx6UB_d9dOZl7Oz1c4-1iEK-VhT2NZzLxVrHoLh5fmGMXlfFs2BPDQ73rSC9VjvdD9CZGI4HgW7trBhdKvdxdOqmSi0C2IRq0OQE7HrdJj4KWz-x4pslYIyOWc767hpeZsDMM5T5p8SF-N4mhO1PgJYbOUbJCcrYaANARRZtmRWAHuUeF4-NZ01yymI8EoC6SIGcMESJAVU3w-1bmifcgWraIJCopBaryPQkJtheSwJxqPdhqu-ORc4d_bYvqq08LnHPij11QpV8g6aJwdtLGQp4DdZcRcNSjFGV_087AlnIVfLVdU0wPHnbhQ6TQiavUUKQhL0hakdErTAU7ydP2R6qHIri_4sHd0fGKXSdGhOrr4ru3pEyRBiLZ-pCtu3edr52RWjc4thq2ob7CUzPeWMa2c3vaPvNhCGYLmmB80a_8BpxJFyL6Zz9gCON4JifBFFv6qz9lSkg3L7F7HcXJk1bSMdriGU5at1uNcT0RLzz0eaRX_85fQuah2Hq6pYA2ZLMll3sy7OcuCyB4tvW345JOWEgkmvWivOdinN2vn4lOecXHAqpotaSv0kjDx4bDXicSuEuCd0Tm3s9HXuuq4PXIcX_NnTHIs1U6h2nZCVE1jzdViKwKOXl64wGqZuR5-2LecHXuCP7ZIf1TiiNkmLI85m2Ly089WOurJRAUCx2sM34rGgaQ_fsiCKfr8YqxyXaSQOO61yezdzVNQYEAy33VE_ics2nFrvX6dxmNrDyAyYYsjEw5C9eisDOHUlql5J_ma5ZfL9YzwyLgI-leV8kM_HeV8TL2ci5GoV1Ro-taMg3WzeX4yMsWzDEUwe8dprKeH6kWTuWVqqB7il5ihrP1vaT7IHAQItPhG5nJM8W0tC_RuzshG4ukAonBSQHWHVw3xYf2j1XqH2CA=="
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 28413
+                    }
+                  ],
+                  "cached_content_token_count": 28413,
+                  "candidates_token_count": 22,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 22
+                    }
+                  ],
+                  "prompt_token_count": 33582,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 33582
+                    }
+                  ],
+                  "thoughts_token_count": 358,
+                  "total_token_count": 33962,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              },
+              {
+                "author": "coach_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_5398433340926745919",
+                        "name": "transfer_to_agent",
+                        "response": {
+                          "result": null
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_9745563104938845335",
+                        "args": {
+                          "durata_min": 40,
+                          "tipo": "pesi",
+                          "note": "test"
+                        },
+                        "name": "registra_allenamento"
+                      },
+                      "thought_signature": "AY89a18EC_k-amexKP4_6_Og3yNjrRZ9t2MKGF0Fvtn71CS5ZUOYeqDbAu8b6hEK-PykQFKl4WnAiROsOUSj2jKUMW131JvL9DciuB-AuOMusfYSAjhzKknTPA-aaQ1xX7MPRkb-os91-1MULv0iEitP--TIhJbTfsrtQ4gwivFWlIjlXzuvs4dZ8DtuoD5iwEVSqFz2bBGuwf2QqynNJiaayPfM-fZrhRXwcMfRL55nCJWyRN-FvkqEPUiCX-60Y4rwiky22gmn2gJ40ub0kNyJJs1cfWhDuhfJe-QzfrX5dvIV9unADSmRavwRl5h-7gobWzxHIHL0Dp1pUyrklsSx0jP3Kc6j8COOqmH8kqCk2TcUS6deO9rtjebwVKUeVF50MhKG0Vol11NFdoXjrgX_Ir0rZEM_ZqZ2KURpfzk3hlkcUIZEPEu5nunMWWAyGzNhtmQajU9yM8oxVcarcRHyB3EDoMYEruPiQBZvrHLlq_FaUcPpIXSTjKavKTCgMzgqpJ6VKfNlf0u1E4l6esOIyNZaIcAho_AaIemtIlNydx1gCrA6mZX8u9Ee_sHYwNAD9xswJXZqfI4pBEUUvGrpkdVO8xgFad2gKr9GsiWKA23Iz1lIjn7STTiMGnBT9nPtPK5kPwcXnUeFUzqWbJo8ktdalaiceIzslaC8cwRkGWfYoj7af0jzyJjqX_NYWnkf4kxy3ESxiq3eqrA6wDpZAB1qSDPBS0jl7FjmWANltVprccYQWjR5p4UH8zhgnjsPFuZNkYEXp7lRL7wIT7Y016vTlETnPyqmxBHA0p28Q0vteFNThm5_vGUPvOA1Wkw-F5RYXf6PmeZyEalimT_4OrLK5M-7aQpnACxgDTdgY75wCTkpEaFswKFEpQKzt4BmRjMHb-ZEoWuIUzu-vvNasscEUllV81q8mwm_4tV9NVNJI8e-vsLLkSESKOH3geKGBc0mmXf2u8Xpq9KHlpPfsdwDm44YsS7hbfPKvmyKlaiJrHoDv5Fm1nv8eJgf0br1Q5ZAOcr0-x-f5acbwQYQlvQzse4KnlRqxIQBonVs_C6_jfY8x2sef0iVRQkMPBkmeqwW74wrx_Cf5lX98qnQmRi4f0emQUMPVR9v1zzxO3GJM0kOPYCvJiHSbpBOzv79BJUQGBglUgAWHtkpQsYCQzSDmegKc2WZukhy0uCHw1YNh8bdcqoACh_NqYAkwU8BHZfG8vAFHq7l6d9wY69jivZff67dQGEaSNmNhpAmkQnilbg-3Y2BVPwlBtzNOsWmojFI0u42tQHUcm0q1rdJV1RoZ-r-ICDXk-_SlBacv3_9wlVjcQokLgoR"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 24085
+                    }
+                  ],
+                  "cached_content_token_count": 24085,
+                  "candidates_token_count": 33,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 33
+                    }
+                  ],
+                  "prompt_token_count": 32436,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 32436
+                    }
+                  ],
+                  "thoughts_token_count": 253,
+                  "total_token_count": 32722,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              },
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_9745563104938845335",
+                        "name": "registra_allenamento",
+                        "response": {
+                          "status": "success",
+                          "id": "wTddZoNrgWGGlFtyjtpJ",
+                          "allenamento": {
+                            "data": "2026-12-10",
+                            "tipo": "pesi",
+                            "durata_min": 40,
+                            "calorie_stimate": null,
+                            "note": "test"
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_13569435283660735095",
+                        "args": {
+                          "agent_name": "coach_agent"
+                        },
+                        "name": "transfer_to_agent"
+                      },
+                      "thought_signature": "AY89a18Az5v6CevmX4dfQN63AURK1O-aoOyF_OpggmXuREzYkgJ1HAALa9vrHYg4U3sxv9GAvCBJZOUd5yzANe983GVp4PfNHCnTGe-l6GkXeQHabM1V0Dj3cyKDgEiwBbKpNUnOSijalodinuBXPAuG1WBwjYCCj4vYiGA7HeNYJ8xw3EQkoufXyN5y4FEbDVGd_o-GPzXJxEwFcdtNYtRg5jesEQiaeEnb3nyalNHPd_V8zIXRUNryql5zHEQjbne12oTC-5G7rJt8i9l848EJY557medCv4uSOfMzGi8DGEVj92ZVltXuRL6MxS9eJ7Tf2ThiaKsf8Fh4M-nKtX7Tgp_pFUEyAas9fbVyubdA-2qnc_hvJcyMXQyFyfzqC-CKUfujQ01funQ-0uDx9rApSsJhigdE48mJqaZKn2tVHoL4_-7d9b_lb-cxXANSI_CvtzS-eepIJQyyZSR1jUaJWhSwGd5J0S45lUhOyKohbmS-o4sAmEvrKFHJWDcTqNndOafTI1yRtnTdCsZrO3D6pXDWbRnAn3jr1Q6KO3_ZMxa-v6K8X4Qyr-IbjTEZ9miJvxt8kYJJ1sfjIqQFxwsMRjc2yL1tvC5443jfg3LvtfV1J7FcwI_nsuCDiOxv1Tx6rrsV__ZmkN-agWdPqfgsmjvkXCz7dWJZaOaHxbqnITl-8hgRwxUXdujZxv__hXX-d-YvWAb7LFpH19Eb8Q53-pJLGvdSYn3VV5-qMsfN25OGmqHzdpuHSCzP-NQV7Pk4WIqg-PKuOGXDsMO-Zqz_3YcLrXN3tKepFjFWoaAwHcpSmltVBwQigQC22J0u_kED95G8DrpjFOHc-16mVczCbXqsGf50BRLa61QDAUfeOJOwDeVmvQECNECt4Iy8HTTcDSkd1faX6AoGbXLwV3lXoqEf-JciWmRXsN6lOyU_S-ZoXAodmpJc4ph0PXAw_W_OVPgfpxQrAhMgrMC3XiRBmhUZBmbqDnqutxXnontxJ3sDhWGG7Ei3b0KgeS1llSnmH3beMyiSqPWLxcjk5DcfggZx6Y54Dr1Ki7_vKe9Vpg1G5XZpZKaB9GxjdzGMgDBqnDpN2tu-WJvh2fxgWjduH5M1NHehPPyVISKusObrynBJyAJFj7rg1jzqZ_-MAo2yU_MzCXSNS-2kOU16nuW7tCEpqtznjXaKDEUe-W0k6yafZajbI63oLVHcHsT-oBCtR-QpjeJccmqrZaOeTlHAitQqNbyY4ZXjNWNt_qPWIHAMMQHEpietU0L2z25LLlZvsP4NgM9gNjRKiKh5RjsiNKYy6z3l3YV7n1DmwoXCpVj1r14KFVT2yh5C9aCGvIUn7222BL7YFV6W1bhTTWT1EGOqK0my45H50TunDTb2w-VuxcB4Jeh7Bbz6obJta9lYvQL6bpBkSpam8ZkKIJ2jYoQtVYktLRyCWZRH-6OEKdJGrJb0mv1QcMWLKB89aBNtUW4_bvfrKM439DIMAP-0raZatUyAuzhQ5xHJ0dpHSyZch5ALYNtxYvI_t4iGuzBzOBbUtRrOdyCAmaMbXEENgdxbePBRuVp6XDiqQku4fXf_SSiOMlJB9iZnsaxZSllK-N-2U0IVGNkO6UmKUWKpLWN94XJUou8XCLguXN4b3aq0CqWdJgPwFhtUYpnPB7VMycKcJk3JM7TP0gyR4-wmAsI2q69JSNpgl0Fytpr0hY-l_lc4dhvF48RqwQwWz6JEtuEILPyzhT1fhvaQocke"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 28064
+                    }
+                  ],
+                  "cached_content_token_count": 28064,
+                  "candidates_token_count": 22,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 22
+                    }
+                  ],
+                  "prompt_token_count": 32763,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 32763
+                    }
+                  ],
+                  "thoughts_token_count": 284,
+                  "total_token_count": 33069,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              },
+              {
+                "author": "tracker_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_13569435283660735095",
+                        "name": "transfer_to_agent",
+                        "response": {
+                          "result": null
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "coach_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_147439412005163948",
+                        "args": {
+                          "limite": 10
+                        },
+                        "name": "leggi_storico_allenamenti"
+                      },
+                      "thought_signature": "AY89a1__PWV6CIgxivYFL8X5imlw_Xh13Rx-neirRTh_gom8aK0zG890A3sPUPFSZ7QOHXdicgrGp_nPXaMM--uMj11dlAlGVW0OrOeDxsLY5zngkyW3CmWP3CQRBbcu88f8zbIOXKV_OTCGRGjnDud1Ea0vnxMGy4UJAWKP_zjzfW2-QRQZsbqWw-6ilEtBMQ6fkLkQcijr93wbu3rhoc7QGs6XC6ddEgY1PkMpcm5OQi0iU3_aFAxzCop0ujPDocexYWjYmP6hX-k1SXHlTc4117mQd-cRXKYmX3BC54KU-M8Qp4Wqhj9wLl_n1f3eQN2A1yrgN6p70e_NxsDnQriq0q7vwawtnYOrRn_AZHKxXfIZlANUGAVUfY4mAmabRZYHGb-8kXle5R0Zdb2G8Woj_pcrwBiNxAn0ZZSfyyONVDQiFs-D5PbxXGq9Z0lLwmeXDYg2C8pWjhOwr6OdWLajUkwIX7Wd7Iv3vSCQ_yrv_ejfMltOiWWN06oEbWPt7mLbVxCnR_KSIIDzwsDFw8Q-YKr4J9g2aHWy-vIc6vk8k2Hpob44M0K5ntHTG9yGnfc6lTHW0i-vAjChP_-Kd3FCn4i-WuuGKfl0NKGc9VQeBvfPFYSN5S2bHdwXCrVTN89WX1DMctwiX-6S_z7rEN7npqVrSd6ASv3rFyNT-tPSRlep54X1vrP7tqeMqP-DwCNdnV-2qpNT0u-JBZmTB8bRMffAhtx7n42CVKf3k42Pv-9aqnVsusd6M7QP-eMzmiwWULOfUA54jKo0fQSSKVTXFr0TsVE_-sMGYEw0Jt9i2qs1FSWwGRXrmEau"
+                    },
+                    {
+                      "function_call": {
+                        "id": "call_147439412005166791",
+                        "args": {
+                          "limite": 5
+                        },
+                        "name": "leggi_storico_pesate"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                },
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 32452
+                    }
+                  ],
+                  "cached_content_token_count": 32452,
+                  "candidates_token_count": 41,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 41
+                    }
+                  ],
+                  "prompt_token_count": 34596,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 34596
+                    }
+                  ],
+                  "thoughts_token_count": 140,
+                  "total_token_count": 34777,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              },
+              {
+                "author": "coach_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_147439412005163948",
+                        "name": "leggi_storico_allenamenti",
+                        "response": {
+                          "status": "success",
+                          "count": 2,
+                          "allenamenti": [
+                            {
+                              "tipo": "pesi",
+                              "data": "2026-12-10",
+                              "calorie_stimate": null,
+                              "note": "test",
+                              "durata_min": 40,
+                              "id": "wTddZoNrgWGGlFtyjtpJ"
+                            },
+                            {
+                              "tipo": "bici indoor",
+                              "data": "2026-12-10",
+                              "calorie_stimate": 420,
+                              "note": "Primo allenamento su app",
+                              "durata_min": 45,
+                              "id": "t1EYdoBAySEaOlf7ym4E"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "function_response": {
+                        "id": "call_147439412005166791",
+                        "name": "leggi_storico_pesate",
+                        "response": {
+                          "status": "success",
+                          "count": 1,
+                          "pesate": [
+                            {
+                              "peso_kg": 95.8,
+                              "data": "2026-12-10",
+                              "note": "test",
+                              "id": "BWnM1J3Lysa09EGE5KFb"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "coach_agent",
+                "usage_metadata": {
+                  "cache_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 32365
+                    }
+                  ],
+                  "cached_content_token_count": 32365,
+                  "candidates_token_count": 644,
+                  "candidates_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 644
+                    }
+                  ],
+                  "prompt_token_count": 34928,
+                  "prompt_tokens_details": [
+                    {
+                      "modality": "TEXT",
+                      "token_count": 34928
+                    }
+                  ],
+                  "thoughts_token_count": 519,
+                  "total_token_count": 36091,
+                  "traffic_type": "ON_DEMAND"
+                },
+                "model_version": "gemini-3.8-flash"
+              }
+            ]
+          },
+          "creation_timestamp": 1796923101.767864
+        }
+      ],
+      "session_input": {
+        "app_name": "mycalburn_agents",
+        "user_id": "user"
+      },
+      "creation_timestamp": 1796923971.604959
+    }
+  ],
+  "creation_timestamp": 1796923275.924997
+}

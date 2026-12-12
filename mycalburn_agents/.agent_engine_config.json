@@ -1,0 +1,11 @@
+{
+  "display_name": "mycalburn-agents",
+  "description": "MyCalBurn multi-agent ADK system (tracker, nutrition, coach)",
+  "env_vars": {
+    "FIRESTORE_PROJECT_ID": "mycalburn",
+    "MODEL_LOCATION": "eu",
+    "DIET_BUCKET_NAME": "mycalburn-dieta",
+    "DIET_FILE_NAME": "dieta.md",
+    "GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY": "true"
+  }
+}

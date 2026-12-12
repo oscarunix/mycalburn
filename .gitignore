@@ -1,0 +1,36 @@
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# Personal diet data & local SQLite databases
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Credentials & keys
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+client_secret*.json
+
+# Python / virtualenvs / caches / test artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# ADK local state & temporary deploy bundles
+mycalburn_agents/.adk/
+mycalburn_agents_tmp*/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store

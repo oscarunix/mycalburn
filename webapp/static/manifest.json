@@ -1,0 +1,21 @@
+{
+  "name": "MyCalBurn",
+  "short_name": "MyCalBurn",
+  "description": "Assistente multi-agente per dieta, pesate e allenamenti",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080d18",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "/static/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

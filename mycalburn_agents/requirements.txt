@@ -1,0 +1,5 @@
+google-cloud-aiplatform[adk,agent_engines]>=2.2,<3
+google-adk[otel-gcp]==2.16.0
+google-cloud-firestore>=2.20.0
+google-cloud-storage>=3.0.0
+python-dotenv>=1.0.0

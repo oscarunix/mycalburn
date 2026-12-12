@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyCalBurn — Diet &amp; Training AI</title>
+  <link rel="icon" type="image/png" href="/static/img/icon-192.png" />
+  <link rel="apple-touch-icon" href="/static/img/icon-192.png" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <meta name="theme-color" content="#080d18" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mycalburn_theme");
+        var theme = saved === "light" || saved === "dark" ? saved : "dark";
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/styles.css?v=20261212-5" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <main id="login-view" class="login-shell hidden">
+    <button type="button" class="btn btn-secondary btn-icon theme-toggle login-theme-toggle" aria-label="Cambia tema chiaro o scuro" title="Cambia tema">
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </svg>
+    </button>
+
+    <section class="login-layout">
+      <div class="login-hero-pane">
+        <img src="/static/img/login-hero.png" alt="Cucina mediterranea e fitness" class="login-hero-img" />
+        <div class="login-hero-scrim"></div>
+        <div class="login-hero-content">
+          <div class="brand-badge">MyCalBurn AI</div>
+          <h1>Il tuo coach nutrizionale e sportivo</h1>
+          <p class="login-hero-sub">
+            Un unico portale per gestire il tuo piano alimentare, i progressi atletici, l'idratazione quotidiana e il supporto di 5 agenti AI su Google Cloud.
+          </p>
+          <ul class="login-highlights">
+            <li>Menu dinamico, sostituzioni e lista della spesa su misura</li>
+            <li>5 sub-agenti su Vertex AI con memoria a lungo termine e Bot Telegram</li>
+            <li>Tracking immediato di pesate, allenamenti e idratazione su Firestore</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="login-auth-pane">
+        <img src="/static/img/icon-192.png" alt="MyCalBurn" class="login-app-icon" />
+        <h2>Accedi a MyCalBurn</h2>
+        <p class="muted">
+          Usa il tuo account Google autorizzato per entrare nella dashboard e riprendere le conversazioni con gli agenti.
+        </p>
+        <div id="google-signin-container" class="google-btn-wrap"></div>
+        <div id="oauth-missing-box" class="alert-box hidden">
+          <strong>Google OAuth Client ID non configurato.</strong>
+          <p>Imposta <code>GOOGLE_OAUTH_CLIENT_ID</code> e <code>ALLOWED_EMAILS</code> nel file <code>.env</code> (o nelle variabili Cloud Run) per abilitare l'accesso.</p>
+        </div>
+        <p id="login-error" class="error-text hidden"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- MAIN APP VIEW -->
+  <div id="app-view" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#sec-panoramica" class="topbar-left brand-link">
+          <img src="/static/img/icon-192.png" class="brand-logo" alt="MyCalBurn" />
+          <div>
+            <strong class="brand-title">MyCalBurn</strong>
+            <span class="brand-sub">Vertex AI Agent Engine</span>
+          </div>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Navigazione principale">
+          <a href="#sec-panoramica" class="nav-link">Panoramica</a>
+          <a href="#sec-menu" class="nav-link">Menu</a>
+          <a href="#sec-registra" class="nav-link">Registra</a>
+          <a href="#sec-allenamenti" class="nav-link">Allenamenti</a>
+        </nav>
+
+        <div class="mobile-tabs">
+          <button type="button" class="tab-btn active" data-tab="dashboard">Dashboard</button>
+          <button type="button" class="tab-btn" data-tab="chat">Chat AI</button>
+        </div>
+
+        <div class="topbar-right">
+          <button id="theme-toggle-btn" type="button" class="btn btn-secondary btn-icon theme-toggle" aria-label="Cambia tema chiaro o scuro" title="Cambia tema chiaro/scuro">
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+          <button id="new-session-btn" type="button" class="btn btn-secondary btn-sm">Nuova chat</button>
+          <div class="user-pill">
+            <img id="user-avatar" class="avatar hidden" alt="Avatar" />
+            <span id="user-name" class="user-name"></span>
+          </div>
+          <button id="logout-btn" type="button" class="btn btn-ghost btn-sm">Esci</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-container">
+      <!-- EDITORIAL HERO BANNER -->
+      <section class="hero-banner" id="sec-panoramica">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-copy">
+            <span id="hero-date" class="hero-date">Oggi</span>
+            <h1 id="hero-greeting">Benvenuto su MyCalBurn</h1>
+            <div class="hero-meta-row">
+              <span id="hero-activity-badge" class="hero-pill">Piano giornaliero</span>
+              <span class="hero-pill hero-pill-soft">5 Agenti AI · Telegram attivo</span>
+            </div>
+            <div class="hero-cta-row">
+              <button id="hero-open-diet-btn" type="button" class="btn btn-primary">Apri piano completo</button>
+              <button id="hero-ask-coach-btn" type="button" class="btn btn-glass">Chiedi al Coach AI</button>
+            </div>
+          </div>
+
+          <aside class="hero-glass-card" aria-label="Riepilogo idratazione e target">
+            <div class="hero-ring-wrap">
+              <svg class="hero-ring" viewBox="0 0 80 80" width="84" height="84" aria-hidden="true">
+                <circle class="ring-track" cx="40" cy="40" r="34"></circle>
+                <circle id="hero-ring-fill" class="ring-progress" cx="40" cy="40" r="34"></circle>
+              </svg>
+              <div class="hero-ring-center">
+                <strong id="hero-ring-pct">0%</strong>
+                <span>Acqua</span>
+              </div>
+            </div>
+            <div class="hero-widget-stats">
+              <div class="hero-stat">
+                <span class="hero-stat-label">Target Oggi</span>
+                <strong id="hero-kcal-pill" class="hero-stat-value">-- kcal</strong>
+              </div>
+              <div class="hero-stat">
+                <span class="hero-stat-label">Ultimo Peso</span>
+                <strong id="hero-weight-pill" class="hero-stat-value">-- kg</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <main class="workspace">
+        <!-- DASHBOARD COLUMN -->
+        <section id="panel-dashboard" class="panel dashboard-panel active">
+          <div class="kpi-grid">
+            <article class="card kpi-card kpi-weight">
+              <div class="kpi-head">
+                <span class="kpi-label">Ultimo Peso</span>
+                <span class="kpi-icon tone-emerald" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="3" rx="3"></rect>
+                    <path d="M7 10a5 5 0 0 1 10 0"></path>
+                    <path d="m12 10 2-3"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value-row">
+                <strong id="kpi-weight" class="kpi-value">--</strong>
+                <span id="kpi-weight-delta" class="kpi-delta"></span>
+              </div>
+              <span id="kpi-weight-date" class="kpi-sub">Nessuna pesata</span>
+            </article>
+
+            <article class="card kpi-card kpi-training">
+              <div class="kpi-head">
+                <span class="kpi-label">Ultimi 7 giorni</span>
+                <span class="kpi-icon tone-amber" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value-row">
+                <strong id="kpi-week-min" class="kpi-value">--</strong>
+              </div>
+              <span id="kpi-week-sessions" class="kpi-sub">0 sessioni</span>
+            </article>
+
+            <article class="card kpi-card kpi-target">
+              <div class="kpi-head">
+                <span class="kpi-label">Target Oggi</span>
+                <span class="kpi-icon tone-emerald" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20V10"></path>
+                    <path d="M18 20V4"></path>
+                    <path d="M6 20v-4"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value-row">
+                <strong id="kpi-kcal" class="kpi-value">--</strong>
+              </div>
+              <span id="kpi-prot" class="kpi-sub">Menu del giorno</span>
+            </article>
+
+            <article class="card kpi-card kpi-hydration">
+              <div class="kpi-head">
+                <span class="kpi-label">Idratazione Oggi</span>
+                <span class="kpi-icon tone-cyan" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value-row">
+                <strong id="kpi-hydration" class="kpi-value">--</strong>
+              </div>
+              <div class="hydration-bar"><div id="kpi-hydration-fill" class="hydration-fill"></div></div>
+              <span id="kpi-hydration-sub" class="kpi-sub">Acqua / Tisane</span>
+              <div class="hydration-actions">
+                <button type="button" class="btn-drink quick-drink" data-ml="250" data-tipo="acqua">+250 ml</button>
+                <button type="button" class="btn-drink quick-drink" data-ml="500" data-tipo="acqua">+500 ml</button>
+                <button type="button" class="btn-drink quick-drink" data-ml="250" data-tipo="tisana">+Tisana</button>
+              </div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <span class="section-eyebrow">Analisi corporea</span>
+                <h2>Andamento Peso</h2>
+              </div>
+              <button id="refresh-dashboard-btn" type="button" class="btn btn-ghost btn-xs">Aggiorna</button>
+            </div>
+            <div id="weight-chart" class="chart-box">
+              <p class="muted">Nessun dato disponibile.</p>
+            </div>
+          </article>
+
+          <article class="card" id="sec-menu">
+            <div class="card-header menu-card-header">
+              <div>
+                <span class="section-eyebrow">I 4 pasti bilanciati della giornata</span>
+                <div class="header-title-group">
+                  <h2 id="menu-heading">Menu di Oggi</h2>
+                  <span id="menu-day-badge" class="pill-badge hidden"></span>
+                  <span id="menu-progress-badge" class="pill-badge pill-badge-subtle hidden"></span>
+                </div>
+              </div>
+              <div class="menu-header-controls">
+                <div class="menu-day-nav" role="group" aria-label="Naviga tra i giorni">
+                  <button id="menu-prev-day-btn" type="button" class="btn btn-secondary btn-xs" aria-label="Giorno precedente" title="Giorno precedente">◀</button>
+                  <button id="menu-today-btn" type="button" class="btn btn-secondary btn-xs">Oggi</button>
+                  <button id="menu-next-day-btn" type="button" class="btn btn-secondary btn-xs" aria-label="Giorno successivo" title="Giorno successivo">▶</button>
+                </div>
+                <button id="open-diet-modal-btn" type="button" class="btn btn-ghost btn-xs">Piano completo</button>
+              </div>
+            </div>
+            <div id="plan-expiry-banner" class="plan-banner hidden"></div>
+            <div id="today-menu-box" class="menu-grid">
+              <p class="muted">Caricamento menu...</p>
+            </div>
+          </article>
+
+          <article class="card" id="sec-registra">
+            <div class="card-header quick-log-header">
+              <div>
+                <span class="section-eyebrow">Aggiorna peso, sport o liquidi in un attimo</span>
+                <h2>Registra Rapido</h2>
+              </div>
+              <div class="log-tabs" role="tablist" aria-label="Tipo registrazione">
+                <button type="button" class="log-tab-btn active" data-log-tab="pesata" role="tab" aria-selected="true">Pesata</button>
+                <button type="button" class="log-tab-btn" data-log-tab="allenamento" role="tab" aria-selected="false">Allenamento</button>
+                <button type="button" class="log-tab-btn" data-log-tab="liquidi" role="tab" aria-selected="false">Liquidi</button>
+              </div>
+            </div>
+
+            <div id="log-tab-pesata" class="log-tab-panel active">
+              <form id="pesata-form" class="stack-form">
+                <div class="form-row">
+                  <label>Peso (kg)
+                    <input id="pesata-kg" type="number" step="0.1" min="30.1" max="299.9" required placeholder="95.4" />
+                  </label>
+                  <label>Data
+                    <input id="pesata-data" type="date" />
+                  </label>
+                </div>
+                <label>Note
+                  <input id="pesata-note" type="text" placeholder="es. a digiuno" />
+                </label>
+                <button type="submit" class="btn btn-primary">Salva pesata</button>
+                <p id="pesata-feedback" class="feedback-text hidden"></p>
+              </form>
+            </div>
+
+            <div id="log-tab-allenamento" class="log-tab-panel hidden">
+              <form id="allenamento-form" class="stack-form">
+                <div class="form-row">
+                  <label>Attività
+                    <input id="all-tipo" type="text" required placeholder="es. bici indoor, pesi" />
+                  </label>
+                  <label>Durata (min)
+                    <input id="all-durata" type="number" min="1" max="1440" required placeholder="45" />
+                  </label>
+                </div>
+                <div class="form-row">
+                  <label>Kcal stimate
+                    <input id="all-kcal" type="number" min="1" max="10000" placeholder="420" />
+                  </label>
+                  <label>Data
+                    <input id="all-data" type="date" />
+                  </label>
+                </div>
+                <label>Note
+                  <input id="all-note" type="text" placeholder="es. 170W medi" />
+                </label>
+                <button type="submit" class="btn btn-primary">Salva allenamento</button>
+                <p id="all-feedback" class="feedback-text hidden"></p>
+              </form>
+            </div>
+
+            <div id="log-tab-liquidi" class="log-tab-panel hidden">
+              <form id="liquidi-form" class="stack-form">
+                <div class="form-row">
+                  <label>Quantità (ml)
+                    <input id="liq-ml" type="number" min="10" max="5000" step="10" required placeholder="250" />
+                  </label>
+                  <label>Bevanda
+                    <select id="liq-tipo">
+                      <option value="acqua">Acqua</option>
+                      <option value="tisana">Tisana</option>
+                      <option value="tè">Tè / Infuso</option>
+                      <option value="altro">Altro liquido</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="form-row">
+                  <label>Data
+                    <input id="liq-data" type="date" />
+                  </label>
+                  <label>Note
+                    <input id="liq-note" type="text" placeholder="es. post allenamento" />
+                  </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-cyan">Salva liquidi</button>
+                <p id="liq-feedback" class="feedback-text hidden"></p>
+              </form>
+            </div>
+          </article>
+
+          <article class="card" id="sec-allenamenti">
+            <div class="card-header">
+              <div>
+                <span class="section-eyebrow">Storico recente da Firestore</span>
+                <h2>Ultimi Allenamenti</h2>
+              </div>
+              <div id="strava-controls" class="strava-controls"></div>
+            </div>
+            <p id="strava-feedback" class="feedback-text hidden"></p>
+            <ul id="workouts-list" class="workouts-list">
+              <li class="muted">Caricamento...</li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- CHAT COLUMN -->
+        <section id="panel-chat" class="panel chat-panel">
+          <div class="card chat-card">
+            <div class="card-header chat-header">
+              <div>
+                <div class="header-title-group">
+                  <h2>Assistente Multi-Agente</h2>
+                  <span id="session-badge" class="session-badge">Nuova sessione</span>
+                </div>
+                <div class="agent-roster" aria-label="Sub-agenti disponibili">
+                  <span class="roster-pill tone-emerald">Tracker</span>
+                  <span class="roster-pill tone-emerald">Nutrition</span>
+                  <span class="roster-pill tone-amber">Coach</span>
+                  <span class="roster-pill tone-violet">Shopping</span>
+                  <span class="roster-pill tone-cyan">Hydration</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="quick-prompts">
+              <button type="button" class="chip" data-prompt="Mostrami il menu della dieta di oggi.">Menu di oggi</button>
+              <button type="button" class="chip" data-prompt="Fammi vedere le ultime 5 pesate e gli ultimi allenamenti.">Storico recente</button>
+              <button type="button" class="chip" data-prompt="Analizza l'andamento del mio peso e il carico degli ultimi allenamenti e proponimi le prossime due sessioni.">Consiglio coach</button>
+              <button type="button" class="chip" data-prompt="Vorrei sostituire il pranzo di domani con qualcosa di equivalente a livello calorico, cosa mi proponi?">Sostituisci pranzo</button>
+              <button type="button" class="chip" data-prompt="Preparami la lista della spesa per i prossimi 5 giorni.">Lista spesa 5gg</button>
+              <button type="button" class="chip" data-prompt="Quanti liquidi ho bevuto oggi e quanto manca al mio obiettivo?">Idratazione oggi</button>
+              <button type="button" class="chip" data-prompt="Estendi il mio piano alimentare aggiungendo 7 nuovi giorni in coda alla dieta, tenendo conto del mio andamento peso e degli allenamenti.">Estendi menu +7gg</button>
+            </div>
+
+            <div id="chat-messages" class="chat-messages">
+              <div class="msg msg-assistant">
+                <div class="msg-meta">
+                  <span class="agent-tag">mycalburn_orchestrator</span>
+                </div>
+                <div class="msg-body">Ciao! Chiedimi del menu di oggi, registra pesate, allenamenti o acqua, genera la lista della spesa per i prossimi giorni oppure chiedi un consiglio al coach.</div>
+              </div>
+            </div>
+
+            <form id="chat-form" class="chat-input-row">
+              <textarea id="chat-input" rows="2" placeholder="Scrivi qui (es. Ho bevuto 500 ml di acqua, oppure Lista spesa 5 giorni)..." required></textarea>
+              <button id="chat-send-btn" type="submit" class="btn btn-primary">Invia</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="/static/img/icon-192.png" class="footer-logo" alt="MyCalBurn" />
+          <span>MyCalBurn · Vertex AI Agent Engine · Cloud Run · Firestore</span>
+        </div>
+        <div class="footer-actions">
+          <button id="footer-open-diet-btn" type="button" class="btn btn-ghost btn-xs">Piano alimentare</button>
+          <a href="#sec-panoramica" class="btn btn-ghost btn-xs">Torna su</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- DIET FULL MODAL -->
+  <div id="diet-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="diet-modal-title">
+    <div class="modal-card">
+      <div class="card-header">
+        <h2 id="diet-modal-title">Piano Alimentare Completo</h2>
+        <button id="close-diet-modal-btn" type="button" class="btn btn-ghost btn-sm">Chiudi</button>
+      </div>
+      <div id="diet-full-content" class="diet-full-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=20261212-5"></script>
+</body>
+</html>
