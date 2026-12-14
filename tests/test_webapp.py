@@ -571,18 +571,18 @@ def test_telegram_webhook_security_and_flows(monkeypatch):
     assert len(sent_messages) == 1
     assert "MyCalBurn AI" in sent_messages[0][1]
 
-    # Primo messaggio utente autorizzato -> session_id=None
+    # Primo messaggio utente autorizzato verso AI (es. consiglio coach) -> session_id=None
     res_msg1 = client.post(
         "/api/telegram/webhook",
         headers=headers,
-        json={"message": {"chat": {"id": 5001}, "from": {"id": 111222}, "text": "Ho bevuto 500 ml"}},
+        json={"message": {"chat": {"id": 5001}, "from": {"id": 111222}, "text": "Consigliami un allenamento per domani"}},
     )
     assert res_msg1.status_code == 200
     assert mock_agent.await_count == 1
     assert mock_agent.await_args_list[0].kwargs == {
         "user_id": "user@example.com",
         "session_id": None,
-        "message": "Ho bevuto 500 ml",
+        "message": "Consigliami un allenamento per domani",
     }
     assert sent_actions == [(5001, "typing")]
     assert sent_messages[-1] == (5001, "Registrati 500 ml di acqua!")
@@ -968,4 +968,144 @@ def test_telegram_session_auto_rotation(monkeypatch):
     telegram._chat_sessions[7002]["turns"] = 2
     assert telegram._get_active_session_id(7002, "2026-12-12") is None
     assert 7002 not in telegram._chat_sessions
+    telegram.clear_all_sessions()
+
+
+def test_telegram_zero_token_fast_path(monkeypatch):
+    telegram.clear_all_sessions()
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "123456:fake-token")
+    monkeypatch.setenv("TELEGRAM_WEBHOOK_SECRET", "super-secret")
+    monkeypatch.setenv("TELEGRAM_ALLOWED_USER_IDS", "111222")
+
+    sent_messages: list[tuple[int, str]] = []
+    liquid_calls: list[tuple[int, str]] = []
+    weight_calls: list[tuple[float, str]] = []
+    meal_calls: list[tuple[str, str, str]] = []
+
+    async def fake_send_message(chat_id: int, text: str) -> None:
+        sent_messages.append((chat_id, text))
+
+    async def fake_send_action(_chat_id: int, _action: str = "typing") -> None:
+        return None
+
+    today_dt = datetime.now()
+    today_dd_mm = today_dt.strftime("%d/%m")
+    today_iso = today_dt.strftime("%Y-%m-%d")
+
+    monkeypatch.setattr(telegram, "send_telegram_message", fake_send_message)
+    monkeypatch.setattr(telegram, "send_telegram_chat_action", fake_send_action)
+    monkeypatch.setattr(
+        telegram,
+        "registra_liquidi",
+        lambda quantita_ml, tipo="acqua", data=None, note="": (
+            liquid_calls.append((quantita_ml, tipo))
+            or {"status": "success", "id": "h1", "registrazione": {"quantita_ml": quantita_ml, "tipo": tipo}}
+        ),
+    )
+    monkeypatch.setattr(
+        telegram,
+        "leggi_idratazione_giorno",
+        lambda data=None: {
+            "status": "success",
+            "totale_ml": sum(q for q, _ in liquid_calls),
+            "per_tipo": {"acqua": sum(q for q, t in liquid_calls if t == "acqua")},
+        },
+    )
+    monkeypatch.setattr(
+        telegram,
+        "leggi_storico_allenamenti",
+        lambda limite=5, tipo=None: {"status": "success", "allenamenti": []},
+    )
+    monkeypatch.setattr(
+        telegram,
+        "registra_pesata",
+        lambda peso_kg, data=None, note="": (
+            weight_calls.append((peso_kg, note))
+            or {"status": "success", "id": "w1", "data": data or today_iso, "peso_kg": peso_kg, "note": note}
+        ),
+    )
+    monkeypatch.setattr(
+        telegram,
+        "leggi_dieta",
+        lambda usa_cache=True: {
+            "status": "success",
+            "contenuto": (
+                "| Data | Giorno | Tipo Giornata & Attività | Kcal | Prot (g) | Colazione | Spuntini | Pranzo | Cena |\n"
+                "| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- |\n"
+                f"| **{today_dd_mm}** | Lun | Riposo | 2.300 | 155 | Yogurt greco | 1 mela | Riso e pollo | Orata |\n"
+            ),
+        },
+    )
+    monkeypatch.setattr(
+        telegram,
+        "registra_pasto",
+        lambda pasto, stato="fatto", consumato=None, data=None, note="", previsto="": (
+            meal_calls.append((pasto, stato, previsto))
+            or {"status": "success", "id": f"{today_iso}_{pasto}", "registrazione": {"stato": stato}}
+        ),
+    )
+    monkeypatch.setattr(
+        telegram,
+        "leggi_pasti_giorno",
+        lambda data=None: {
+            "status": "success",
+            "completati": len(meal_calls),
+            "per_pasto": {p: {"pasto": p, "stato": st} for p, st, _ in meal_calls},
+        },
+    )
+
+    mock_agent = AsyncMock(
+        return_value={
+            "session_id": "ai-sess-1",
+            "reply": "Cena ribilanciata!",
+            "author": "nutrition_agent",
+            "tools_used": ["aggiorna_pasto_giorno"],
+        }
+    )
+    monkeypatch.setattr(main.agent_client, "send_message", mock_agent)
+
+    client = TestClient(main.app)
+    headers = {"X-Telegram-Bot-Api-Secret-Token": "super-secret"}
+
+    for msg_text in (
+        "/acqua 500",
+        "1,5 lt acqua",
+        "/tisana 250",
+        "/idratazione",
+        "/peso 94.8 a digiuno",
+        "colazione fatta",
+        "/menu",
+    ):
+        r = client.post(
+            "/api/telegram/webhook",
+            headers=headers,
+            json={"message": {"chat": {"id": 8001}, "from": {"id": 111222}, "text": msg_text}},
+        )
+        assert r.status_code == 200
+
+    # Tutte le richieste deterministiche devono usare 0 chiamate LLM
+    assert mock_agent.await_count == 0
+    assert liquid_calls == [(500, "acqua"), (1500, "acqua"), (250, "tisana")]
+    assert weight_calls == [(94.8, "a digiuno")]
+    assert meal_calls == [("colazione", "fatto", "Yogurt greco")]
+    assert "Totale oggi: 2250 / 2500 ml" in sent_messages[-4][1]
+    assert "Pesata registrata: 94.8 kg" in sent_messages[-3][1]
+    assert "Pasto 'colazione' segnato come fatto (1/4 completati oggi)." in sent_messages[-2][1]
+    assert "Riso e pollo" in sent_messages[-1][1]
+
+    # Una sostituzione complessa deve invece passare all'AI
+    r_ai = client.post(
+        "/api/telegram/webhook",
+        headers=headers,
+        json={
+            "message": {
+                "chat": {"id": 8001},
+                "from": {"id": 111222},
+                "text": "A pranzo ho mangiato pizza invece del riso, ribilancia la cena",
+            }
+        },
+    )
+    assert r_ai.status_code == 200
+    assert mock_agent.await_count == 1
+    assert sent_messages[-1] == (8001, "Cena ribilanciata!")
     telegram.clear_all_sessions()

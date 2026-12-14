@@ -1,13 +1,27 @@
+import asyncio
 from collections import deque
-from datetime import datetime
+from datetime import datetime, timedelta
 import hmac
 import logging
 import os
+import re
 from typing import Any, Optional
 
 import httpx
 
-from mycalburn_agents.tools import DIET_WRITE_TOOLS, invalida_cache_dieta
+from mycalburn_agents.tools import (
+    DIET_WRITE_TOOLS,
+    _parse_diet_rows,
+    invalida_cache_dieta,
+    leggi_dieta,
+    leggi_idratazione_giorno,
+    leggi_pasti_giorno,
+    leggi_storico_allenamenti,
+    registra_liquidi,
+    registra_pasto,
+    registra_pesata,
+    valida_data,
+)
 from webapp.agent_client import AgentEngineClient
 
 logger = logging.getLogger(__name__)
@@ -195,6 +209,282 @@ def _normalize_command(text: str) -> str:
     return first_token
 
 
+_AI_COMPLEX_RE = re.compile(
+    r"\b(invece|cambiato|cambia|cambiamo|sostitui\w*|ribilancia\w*|adegua\w*|spesa|lista|consigli\w*|allenament\w*|estend\w*|settiman\w*|prossim\w*)\b",
+    re.IGNORECASE,
+)
+
+_CONTAINER_ML = {
+    "bicchiere": 250,
+    "bicchieri": 250,
+    "tazza": 250,
+    "tazze": 250,
+    "bottiglietta": 500,
+    "bottigliette": 500,
+    "bottiglia": 500,
+    "bottiglie": 500,
+    "borraccia": 750,
+    "borracce": 750,
+}
+
+_PASTO_FIELD_MAP = {
+    "colazione": "colazione",
+    "spuntino": "spuntini",
+    "spuntini": "spuntini",
+    "pranzo": "pranzo",
+    "cena": "cena",
+}
+
+
+def _extract_drink_type(lower_text: str) -> str:
+    if "tisana" in lower_text:
+        return "tisana"
+    if "tè verde" in lower_text or "te verde" in lower_text or "tè" in lower_text:
+        return "tè"
+    if "infuso" in lower_text:
+        return "infuso"
+    if "elettrolit" in lower_text:
+        return "elettroliti"
+    return "acqua"
+
+
+def _parse_hydration_fast(text: str) -> Optional[tuple[Optional[int], str]]:
+    """Riconosce comandi o frasi brevi sui liquidi; restituisce (ml | None per riepilogo, tipo)."""
+    cleaned = text.strip()
+    lower = cleaned.lower()
+
+    if lower in {"/liquidi", "/idratazione", "/acqua", "idratazione", "idratazione oggi", "liquidi oggi"}:
+        return None, "acqua"
+    if re.fullmatch(r"quant[oa]\s+(?:acqua|liquidi|ho\s+bevuto).*oggi\??", lower):
+        return None, "acqua"
+
+    if not cleaned.startswith("/") and not re.search(
+        r"\b(acqua|tisana|liquidi|idratazione|t[eè]|infuso|elettrolit\w*|bicchier\w*|bottigli\w*|borracci\w*|tazz\w*|bevut[oa])\b",
+        lower,
+    ):
+        return None, ""
+
+    if cleaned.startswith("/") and not re.match(r"^/(?:acqua|tisana|liquidi|idratazione)\b", lower):
+        return None, ""
+
+    tipo = _extract_drink_type(lower)
+    if re.match(r"^/tisana\b", lower):
+        tipo = "tisana"
+
+    # Match esplicito quantità numerica con unità (ml / cl / l / lt / litri) o numero dopo /acqua /tisana
+    m_unit = re.search(
+        r"(\d+(?:[.,]\d+)?)\s*(ml|cl|lt|litri|litro|l)\b",
+        lower,
+    )
+    if m_unit:
+        val = float(m_unit.group(1).replace(",", "."))
+        unit = m_unit.group(2)
+        if unit in {"l", "lt", "litro", "litri"}:
+            ml = int(round(val * 1000))
+        elif unit == "cl":
+            ml = int(round(val * 10))
+        else:
+            ml = int(round(val))
+        return ml, tipo
+
+    # Contenitori naturali (es. "2 bicchieri", "1 tazza tisana", "borraccia")
+    m_cont = re.search(
+        r"(?:(\d+)\s+)?(bicchieri?|tazz[ae]|bottigliett[ae]|bottigli[ae]|borracc[ia]+)\b",
+        lower,
+    )
+    if m_cont:
+        count = int(m_cont.group(1)) if m_cont.group(1) else 1
+        unit_word = m_cont.group(2)
+        base_ml = next((v for k, v in _CONTAINER_ML.items() if unit_word.startswith(k[:5])), 250)
+        return count * base_ml, tipo
+
+    # Numero nudo con comando /acqua 500 o /tisana 250 o "acqua 500"
+    m_bare = re.match(
+        r"^(?:/(?:acqua|tisana|liquidi)|(?:acqua|tisana))\s+(\d+(?:[.,]\d+)?)\s*$",
+        lower,
+    )
+    if m_bare:
+        raw_num = m_bare.group(1)
+        val = float(raw_num.replace(",", "."))
+        if ("," in raw_num or "." in raw_num) or val <= 10:
+            return int(round(val * 1000)), tipo
+        return int(round(val)), tipo
+
+    return None, ""
+
+
+async def _handle_hydration_fast(quantita_ml: Optional[int], tipo: str) -> dict[str, Any]:
+    today_iso = datetime.now().strftime("%Y-%m-%d")
+    prefix = ""
+    if quantita_ml is not None:
+        save_res = await asyncio.to_thread(registra_liquidi, quantita_ml, tipo, today_iso, "Telegram fast-path")
+        if save_res.get("status") != "success":
+            return {"action": "hydration_error", "reply": f"⚠️ {save_res.get('message', 'Quantità non valida.')}"}
+        prefix = f"💧 Registrati {quantita_ml} ml di {tipo}.\n"
+
+    summary_res, workouts_res = await asyncio.gather(
+        asyncio.to_thread(leggi_idratazione_giorno, today_iso),
+        asyncio.to_thread(leggi_storico_allenamenti, 5, None),
+    )
+    tot_ml = int(summary_res.get("totale_ml") or 0) if summary_res.get("status") == "success" else 0
+    per_tipo = summary_res.get("per_tipo") or {}
+    allenamenti = workouts_res.get("allenamenti", []) if workouts_res.get("status") == "success" else []
+    has_workout = any(str(w.get("data", "")) == today_iso for w in allenamenti)
+    target_ml = 3000 if has_workout else 2500
+    remaining_ml = max(0, target_ml - tot_ml)
+
+    breakdown = ", ".join(f"{k}: {v} ml" for k, v in per_tipo.items())
+    detail_line = f" ({breakdown})" if breakdown else ""
+    if remaining_ml == 0:
+        target_line = f"🎯 Obiettivo raggiunto! ({tot_ml} / {target_ml} ml)"
+    else:
+        target_line = f"📊 Totale oggi: {tot_ml} / {target_ml} ml{detail_line} — mancano {remaining_ml} ml."
+
+    return {"action": "hydration", "reply": f"{prefix}{target_line}".strip()}
+
+
+async def _handle_menu_fast(date_iso: str) -> dict[str, Any]:
+    dieta_res, pasti_res = await asyncio.gather(
+        asyncio.to_thread(leggi_dieta),
+        asyncio.to_thread(leggi_pasti_giorno, date_iso),
+    )
+    if dieta_res.get("status") != "success":
+        return {"action": "menu_error", "reply": f"⚠️ Impossibile leggere la dieta: {dieta_res.get('message', '')}"}
+
+    dd_mm = datetime.strptime(date_iso, "%Y-%m-%d").strftime("%d/%m")
+    rows = _parse_diet_rows(dieta_res.get("contenuto", ""))
+    row = rows.get(dd_mm)
+    if row is None:
+        return {
+            "action": "menu_missing",
+            "reply": f"📅 Il giorno {date_iso} ({dd_mm}) non è coperto dal menu attuale. Scrivimi pure 'Estendi menu +7 giorni' se vuoi generarlo con l'AI.",
+        }
+
+    per_pasto = pasti_res.get("per_pasto", {}) if pasti_res.get("status") == "success" else {}
+    completati = int(pasti_res.get("completati") or 0) if pasti_res.get("status") == "success" else 0
+
+    def _meal_line(label: str, key: str) -> str:
+        log = per_pasto.get(key)
+        stato = str(log.get("stato", "")) if isinstance(log, dict) else ""
+        mark = " ✓" if stato == "fatto" else (" ✎" if stato == "sostituito" else (" ⏭" if stato == "saltato" else ""))
+        desc = row.get(key, "")
+        if stato == "sostituito" and isinstance(log, dict) and log.get("consumato"):
+            return f"• {label}{mark}: {log['consumato']} (piano: {desc})"
+        return f"• {label}{mark}: {desc}"
+
+    attivita = str(row.get("attivita", "")).replace("**", "").strip()
+    reply = (
+        f"🍽️ Menu {row.get('giorno', '')} {date_iso}\n"
+        f"🎯 {row.get('kcal', '')} kcal · {row.get('proteine', '')} g prot · {attivita}\n"
+        f"Avanzamento: {completati}/4 pasti\n\n"
+        f"{_meal_line('Colazione', 'colazione')}\n"
+        f"{_meal_line('Spuntini', 'spuntini')}\n"
+        f"{_meal_line('Pranzo', 'pranzo')}\n"
+        f"{_meal_line('Cena', 'cena')}"
+    )
+    return {"action": "menu", "reply": reply}
+
+
+async def _try_fast_path(text: str) -> Optional[dict[str, Any]]:
+    """Intercetta log e query deterministiche comuni su Telegram a 0 token LLM."""
+    cleaned = text.strip()
+    if not cleaned:
+        return None
+
+    lower = cleaned.lower()
+    if not cleaned.startswith("/") and _AI_COMPLEX_RE.search(lower):
+        return None
+
+    # 1. Menu (/menu, /menu oggi, /menu domani, /menu YYYY-MM-DD, "menu oggi", "menu domani")
+    m_menu = re.match(
+        r"^(?:/menu|menu(?:\s+di)?)(?:\s+(oggi|domani|\d{4}-\d{2}-\d{2}))?$",
+        lower,
+    )
+    if m_menu:
+        arg = m_menu.group(1)
+        today_dt = datetime.now()
+        if arg == "domani":
+            target_iso = (today_dt + timedelta(days=1)).strftime("%Y-%m-%d")
+        elif arg and arg != "oggi":
+            target_iso, err = valida_data(arg)
+            if err or not target_iso:
+                return {"action": "menu_error", "reply": f"⚠️ {err or 'Data non valida.'}"}
+        else:
+            target_iso = today_dt.strftime("%Y-%m-%d")
+        return await _handle_menu_fast(target_iso)
+
+    # 2. Pesate (/peso 94.8 note, /pesata 94.8, "peso 94.8 note")
+    m_peso = re.match(
+        r"^(?:/?(?:peso|pesata)\b(?:\s+oggi)?\s*:?\s*|oggi\s+peso\s+)(\d{2,3}(?:[.,]\d{1,2})?)\s*(?:kg)?(?:\s+(.*))?$",
+        cleaned,
+        re.IGNORECASE,
+    )
+    if m_peso:
+        peso_val = float(m_peso.group(1).replace(",", "."))
+        note_val = (m_peso.group(2) or "").strip()
+        save_res = await asyncio.to_thread(registra_pesata, peso_val, None, note_val)
+        if save_res.get("status") != "success":
+            return {"action": "weight_error", "reply": f"⚠️ {save_res.get('message', 'Pesata non valida.')}"}
+        note_txt = f" ({note_val})" if note_val else ""
+        return {
+            "action": "weight",
+            "reply": f"⚖️ Pesata registrata: {save_res['peso_kg']} kg il {save_res['data']}{note_txt}.",
+        }
+
+    # 3. Pasti fatti / saltati (/fatto pranzo, "colazione fatta", "ho saltato spuntino")
+    m_meal_cmd = re.match(
+        r"^/(fatto|saltato)\s+(colazione|spuntini?|pranzo|cena)$",
+        lower,
+    )
+    m_meal_nat1 = re.match(
+        r"^(?:ho\s+)?(fatto|fatta|saltato|saltata)\s+(?:la\s+|lo\s+|il\s+)?(colazione|spuntini?|pranzo|cena)(?:\s+oggi)?$",
+        lower,
+    )
+    m_meal_nat2 = re.match(
+        r"^(colazione|spuntini?|pranzo|cena)\s+(fatto|fatta|saltato|saltata)(?:\s+oggi)?$",
+        lower,
+    )
+    meal_stato: Optional[str] = None
+    meal_raw: Optional[str] = None
+    if m_meal_cmd:
+        meal_stato = m_meal_cmd.group(1)
+        meal_raw = m_meal_cmd.group(2)
+    elif m_meal_nat1:
+        meal_stato = "fatto" if m_meal_nat1.group(1).startswith("fatt") else "saltato"
+        meal_raw = m_meal_nat1.group(2)
+    elif m_meal_nat2:
+        meal_raw = m_meal_nat2.group(1)
+        meal_stato = "fatto" if m_meal_nat2.group(2).startswith("fatt") else "saltato"
+
+    if meal_stato and meal_raw:
+        pasto_key = _PASTO_FIELD_MAP[meal_raw]
+        today_iso = datetime.now().strftime("%Y-%m-%d")
+        dieta_res = await asyncio.to_thread(leggi_dieta)
+        previsto = ""
+        if dieta_res.get("status") == "success":
+            dd_mm = datetime.strptime(today_iso, "%Y-%m-%d").strftime("%d/%m")
+            row = _parse_diet_rows(dieta_res.get("contenuto", "")).get(dd_mm)
+            if row:
+                previsto = row.get(pasto_key, "")
+        save_res = await asyncio.to_thread(registra_pasto, pasto_key, meal_stato, None, today_iso, "", previsto)
+        if save_res.get("status") != "success":
+            return {"action": "meal_error", "reply": f"⚠️ {save_res.get('message', 'Errore salvataggio pasto.')}"}
+        day_res = await asyncio.to_thread(leggi_pasti_giorno, today_iso)
+        completati = int(day_res.get("completati") or 0) if day_res.get("status") == "success" else 0
+        icon = "✅" if meal_stato == "fatto" else "⏭️"
+        return {
+            "action": "meal_log",
+            "reply": f"{icon} Pasto '{pasto_key}' segnato come {meal_stato} ({completati}/4 completati oggi).",
+        }
+
+    # 4. Liquidi / Idratazione
+    quantita_ml, tipo = _parse_hydration_fast(cleaned)
+    if quantita_ml is not None or tipo == "acqua":
+        return await _handle_hydration_fast(quantita_ml, tipo or "acqua")
+
+    return None
+
+
 async def process_telegram_update(update: dict[str, Any], client: AgentEngineClient) -> dict[str, Any]:
     """Elabora un update Telegram autorizzato inoltrandolo all'orchestratore Vertex AI."""
     update_id = update.get("update_id")
@@ -222,15 +512,18 @@ async def process_telegram_update(update: dict[str, Any], client: AgentEngineCli
     logger.info("Telegram update ricevuto: update_id=%s chat_id=%s", update_id, chat_id)
 
     command = _normalize_command(text) if text.startswith("/") else ""
-    if command == "/start":
+    if command in {"/start", "/aiuto", "/help"}:
         welcome = (
             "Ciao! Sono MyCalBurn AI, connesso al tuo account Vertex AI.\n\n"
-            "Puoi chiedermi:\n"
-            "• Menu della dieta di oggi e sostituzioni pasti\n"
-            "• Registra o consulta pesate e allenamenti\n"
-            "• Registra acqua e tisane e verifica l'obiettivo giornaliero\n"
+            "⚡ Comandi rapidi a 0 costi AI:\n"
+            "• /menu (o /menu domani) — Menu del giorno\n"
+            "• /acqua 500 o /tisana 250 (o '1,5 lt acqua') — Registra liquidi\n"
+            "• /peso 94.8 — Registra una pesata\n"
+            "• /fatto colazione (o 'pranzo fatto') — Segna pasto\n\n"
+            "🤖 Richieste intelligenti (con Coach & Nutrizionista AI):\n"
+            "• Sostituzioni pasto con ribilanciamento automatico\n"
             "• Lista della spesa per i prossimi X giorni\n"
-            "• Consigli di allenamento dal Coach\n\n"
+            "• Consigli di allenamento ed estensione menu\n\n"
             "Usa /nuova per avviare una nuova sessione di chat."
         )
         await send_telegram_message(chat_id, welcome)
@@ -243,6 +536,12 @@ async def process_telegram_update(update: dict[str, Any], client: AgentEngineCli
             "Nuova sessione avviata. La memoria a lungo termine resta attiva su Vertex AI Memory Bank.",
         )
         return {"status": "ok", "command": "new"}
+
+    fast_res = await _try_fast_path(text)
+    if fast_res is not None:
+        await send_telegram_message(chat_id, fast_res["reply"])
+        logger.info("Telegram fast-path (0 AI): chat_id=%s action=%s", chat_id, fast_res["action"])
+        return {"status": "ok", "fast_path": True, "action": fast_res["action"]}
 
     today_iso = datetime.now().strftime("%Y-%m-%d")
     active_session_id = _get_active_session_id(chat_id, today_iso)

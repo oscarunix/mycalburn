@@ -7,6 +7,7 @@ from google.adk.agents import Agent
 from google.adk.agents.callback_context import CallbackContext
 from google.adk.models import Gemini
 from google.adk.tools import BaseTool, ToolContext, preload_memory
+from google.genai import types
 
 from .tools import (
     aggiorna_dieta,
@@ -39,12 +40,21 @@ from .tools import (
 
 logger = logging.getLogger(__name__)
 
-# Modello veloce e preciso per tool calling e routing multi-agente
+# Tiering modelli: gemini-3.5-flash-lite (senza thinking) per routing/tracking a basso costo,
+# gemini-3.8-flash per ragionamento nutrizionale e coaching sportivo.
 MODEL_ID = "gemini-3.8-flash"
+FAST_MODEL_ID = "gemini-3.5-flash-lite"
 MODEL_LOCATION = os.getenv("MODEL_LOCATION", "eu")
 MODEL = Gemini(
     model=MODEL_ID,
     client_kwargs={"vertexai": True, "location": MODEL_LOCATION},
+)
+FAST_MODEL = Gemini(
+    model=FAST_MODEL_ID,
+    client_kwargs={"vertexai": True, "location": MODEL_LOCATION},
+)
+FAST_GEN_CONFIG = types.GenerateContentConfig(
+    thinking_config=types.ThinkingConfig(thinking_budget=0),
 )
 
 
@@ -260,7 +270,8 @@ async def salva_sessione_in_memoria(callback_context: CallbackContext) -> None:
 # ==============================================================================
 tracker_agent = Agent(
     name="tracker_agent",
-    model=MODEL,
+    model=FAST_MODEL,
+    generate_content_config=FAST_GEN_CONFIG,
     description=(
         "Agente specializzato nella consultazione del menu della dieta, "
         "nella registrazione di nuove pesate corporee e sessioni di allenamento, "
@@ -371,7 +382,8 @@ Il tuo compito è fornire indicazioni pratiche e basate sui dati reali dell'uten
 # ==============================================================================
 shopping_agent = Agent(
     name="shopping_agent",
-    model=MODEL,
+    model=FAST_MODEL,
+    generate_content_config=FAST_GEN_CONFIG,
     description=(
         "Agente specializzato nella generazione della lista della spesa aggregata "
         "per i prossimi X giorni a partire dal piano alimentare."
@@ -394,7 +406,8 @@ Quando l'utente chiede la lista della spesa per i prossimi X giorni:
 # ==============================================================================
 hydration_agent = Agent(
     name="hydration_agent",
-    model=MODEL,
+    model=FAST_MODEL,
+    generate_content_config=FAST_GEN_CONFIG,
     description=(
         "Agente specializzato nella registrazione di acqua, tisane e liquidi assunti "
         "e nel calcolo del totale giornaliero rispetto al target di idratazione."
@@ -416,7 +429,8 @@ Il tuo compito è tracciare e monitorare l'idratazione giornaliera dell'utente:
 # ==============================================================================
 root_agent = Agent(
     name="mycalburn_orchestrator",
-    model=MODEL,
+    model=FAST_MODEL,
+    generate_content_config=FAST_GEN_CONFIG,
     description="Orchestratore centrale di MyCalBurn che smista le richieste tra tracking, nutrizione, coaching, lista della spesa e idratazione.",
     instruction="""Sei l'assistente centrale di MyCalBurn.
 Analizza l'intento dell'utente e delega subito al sub-agente più adatto:
@@ -427,7 +441,7 @@ Analizza l'intento dell'utente e delega subito al sub-agente più adatto:
 - Usa `hydration_agent` per registrare acqua, tisane o altri liquidi e verificare l'obiettivo giornaliero di idratazione.
 
 Se la richiesta riguarda più ambiti (es. registra una pesata e poi dammi un consiglio sull'allenamento), coordina i passaggi in sequenza.""",
-    tools=[preload_memory],
+    tools=[],
     sub_agents=[tracker_agent, nutrition_agent, coach_agent, shopping_agent, hydration_agent],
     after_agent_callback=salva_sessione_in_memoria,
 )

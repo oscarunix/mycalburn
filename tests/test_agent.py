@@ -17,11 +17,17 @@ def _make_context(agent_name: str = "test_agent", state: dict | None = None):
 
 def test_root_agent_and_subagents_topology():
     assert agent.MODEL_ID == "gemini-3.8-flash"
+    assert agent.FAST_MODEL_ID == "gemini-3.5-flash-lite"
     assert isinstance(agent.MODEL, Gemini)
+    assert isinstance(agent.FAST_MODEL, Gemini)
     assert agent.MODEL.model == agent.MODEL_ID
+    assert agent.FAST_MODEL.model == agent.FAST_MODEL_ID
     assert agent.MODEL.client_kwargs["location"] == agent.MODEL_LOCATION
+    assert agent.FAST_MODEL.client_kwargs["location"] == agent.MODEL_LOCATION
+    assert agent.FAST_GEN_CONFIG.thinking_config.thinking_budget == 0
     assert agent.root_agent.name == "mycalburn_orchestrator"
-    assert agent.root_agent.model is agent.MODEL
+    assert agent.root_agent.model is agent.FAST_MODEL
+    assert agent.root_agent.generate_content_config is agent.FAST_GEN_CONFIG
 
     sub_names = [sub.name for sub in agent.root_agent.sub_agents]
     assert sub_names == [
@@ -33,13 +39,22 @@ def test_root_agent_and_subagents_topology():
     ]
 
     assert agent.root_agent.after_agent_callback is agent.salva_sessione_in_memoria
-    assert preload_memory in agent.root_agent.tools
+    assert preload_memory not in agent.root_agent.tools
 
+    expected_models = {
+        "tracker_agent": agent.FAST_MODEL,
+        "nutrition_agent": agent.MODEL,
+        "coach_agent": agent.MODEL,
+        "shopping_agent": agent.FAST_MODEL,
+        "hydration_agent": agent.FAST_MODEL,
+    }
     for sub in agent.root_agent.sub_agents:
-        assert sub.model is agent.MODEL
+        assert sub.model is expected_models[sub.name]
         assert sub.before_tool_callback is agent.guardrail_before_tool
         assert sub.after_tool_callback is agent.aggiorna_stato_after_tool
         assert sub.after_agent_callback is None
+        if expected_models[sub.name] is agent.FAST_MODEL:
+            assert sub.generate_content_config is agent.FAST_GEN_CONFIG
 
     assert agent.tracker_agent.output_key == "ultimo_tracking"
     assert agent.nutrition_agent.output_key == "ultima_proposta_dieta"

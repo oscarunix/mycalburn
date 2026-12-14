@@ -38,7 +38,7 @@ Progetto multi-agente su Google Cloud (`MyCalBurn`) basato su **Agent Developmen
 - [x] Implementazione sub-agente `shopping_agent` (lista della spesa aggregata per i prossimi X giorni con `leggi_menu_periodo`)
 - [x] Implementazione sub-agente `hydration_agent` (registrazione acqua/tisane e target giornaliero su Firestore `idratazione`)
 - [x] Implementazione `mycalburn_orchestrator` con delega tramite `sub_agents` e stato condiviso (`output_key` sui sub-agenti)
-- [x] Test locale tramite `adk web` (con `gemini-3.8-flash` su location `eu`)
+- [x] Test locale tramite `adk web` e model tiering su location `eu` (`gemini-3.5-flash-lite` con `thinking_budget=0` su orchestratore/tracker/shopping/hydration, `gemini-3.8-flash` su `nutrition_agent` e `coach_agent`)
 
 ### Fase 4: Memoria, Guardrails & Valutazione (Completata)
 - [x] Configurazione memoria persistente tra sessioni:
@@ -49,7 +49,7 @@ Progetto multi-agente su Google Cloud (`MyCalBurn`) basato su **Agent Developmen
 
 ### Fase 5: Deploy & Osservabilità su Google Cloud (Completata)
 - [x] Abilitazione tracing delle chiamate multi-agente su **Cloud Trace** (`observability.py` + `adk web --otel_to_cloud`)
-- [x] Deploy su **Vertex AI Agent Engine** (`projects/<PROJECT_NUMBER>/locations/europe-west8/reasoningEngines/<AGENT_ENGINE_ID>`, `--otel_to_cloud`) con permessi IAM least-privilege (`roles/datastore.user` su Firestore e `roles/storage.objectUser` su `gs://mycalburn-dieta`)
+- [x] Deploy su **Vertex AI Agent Engine** (`projects/<PROJECT_NUMBER>/locations/europe-west8/reasoningEngines/<AGENT_ENGINE_ID>`, `--otel_to_cloud`, `min_instances: 0`, `cpu: 1`, `memory: 2Gi`) con permessi IAM least-privilege (`roles/datastore.user` su Firestore e `roles/storage.objectUser` su `gs://mycalburn-dieta`)
 - [x] Collegamento interfaccia client (`webapp/` FastAPI + Google Auth + layout sito web con hero banner, card visuali pasti, immagini custom, favicon/PWA, temi Chiaro/Scuro, navigazione menu multi-giorno, modifica diretta pasti a 0 AI con `PATCH /api/menu/pasto`, banner scadenza/estensione piano con `calcola_copertura_dieta`, form rapido a 3 tab + chat su Agent Engine deployata su Cloud Run: `https://<cloud-run-service>.run.app`)
-- [x] Integrazione Bot **Telegram** a costo zero tramite webhook (`POST /api/telegram/webhook` in `webapp/telegram.py`) condividendo sessioni e Memory Bank su Agent Engine
+- [x] Integrazione Bot **Telegram** a costo zero tramite webhook (`POST /api/telegram/webhook` in `webapp/telegram.py`) con fast-path deterministico a 0 token per `/menu`, `/acqua`, `/tisana`, `/peso`, `/fatto`, `/saltato` e delega AI ad Agent Engine per sostituzioni/coaching condividendo sessioni e Memory Bank
 - [x] Integrazione **Suunto → Strava → MyCalBurn** (`webapp/strava.py` con OAuth2 + refresh automatico, webhook `/api/strava/webhook`, sync manuale e notifica Telegram)

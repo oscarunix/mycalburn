@@ -1,6 +1,13 @@
 {
   "display_name": "mycalburn-agents",
   "description": "MyCalBurn multi-agent ADK system (tracker, nutrition, coach)",
+  "min_instances": 0,
+  "max_instances": 2,
+  "resource_limits": {
+    "cpu": "1",
+    "memory": "2Gi"
+  },
+  "container_concurrency": 3,
   "env_vars": {
     "FIRESTORE_PROJECT_ID": "mycalburn",
     "MODEL_LOCATION": "eu",
